@@ -4,7 +4,7 @@ Official static marketing website for **VPSAgent** ("Give your AI agent a $5 VPS
 
 ## Files
 
-- `index.html` — Marketing page sections, interactive 4-tab sidebar dashboard preview, MCP client workbench, zero-root pipeline, and live action gate
+- `index.html` — Marketing page sections, interactive 4-tab sidebar dashboard preview, MCP client workbench, zero-root pipeline, live action gate, and a "Star on GitHub" section (plus star prompts in the nav, hero, closing CTA, and footer)
 - `styles.css` — H4 White-on-Black monochrome architectural theme (`#0B0B0B` + `#FFFFFF`) with self-hosted `@font-face` rules and responsive layout
 - `main.js` — Dashboard approval demo (with audit log entry), ARIA tabs helper, MCP snippet switcher with a "your dashboard domain" personaliser (saved in `localStorage`), action gate simulator, per-mode install terminal, mobile section menu, active-section nav highlighting, and copy helpers with screen-reader announcements
 - `404.html` — Not-found page served by Caddy for any missing path
