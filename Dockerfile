@@ -1,8 +1,11 @@
 FROM caddy:2-alpine
 
 COPY Caddyfile.container /etc/caddy/Caddyfile
-COPY index.html styles.css main.js favicon.svg share.jpg /srv/
+COPY index.html 404.html styles.css main.js favicon.svg share.jpg robots.txt sitemap.xml /srv/
 COPY icons/ /srv/icons/
 COPY fonts/ /srv/fonts/
 
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1:8080/ || exit 1

@@ -8,28 +8,52 @@
       name="description"
       content="Self-hosted VPS control plane and Remote MCP Gateway. Connect Claude Code, Codex, Cursor, Antigravity, OpenCode, or Grok to deploy isolated apps without root SSH keys or Docker socket exposure."
     />
+    <link rel="canonical" href="https://vpsagent.sgdev.es/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VPSAgent" />
+    <meta property="og:url" content="https://vpsagent.sgdev.es/" />
     <meta property="og:title" content="VPSAgent | Give your AI agent a $5 VPS, safely." />
     <meta
       property="og:description"
       content="Let your existing AI agent deploy and manage isolated Docker apps on an Ubuntu VPS with human approvals and zero root Docker socket access."
     />
-    <meta property="og:image" content="share.jpg" />
+    <meta property="og:image" content="https://vpsagent.sgdev.es/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VPSAgent: Give your AI agent a $5 VPS, safely." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="VPSAgent | Give your AI agent a $5 VPS, safely." />
     <meta
       name="twitter:description"
       content="Self-hosted control plane and Remote MCP Gateway for Ubuntu VPSs. GNU AGPL-3.0 open source."
     />
-    <meta name="twitter:image" content="share.jpg" />
+    <meta name="twitter:image" content="https://vpsagent.sgdev.es/share.jpg" />
     <meta name="theme-color" content="#0b0b0b" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/ibm-plex-sans-600.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/saira-semi-condensed-600.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/ibm-plex-sans-var.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/saira-semi-condensed-600.woff2" />
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VPSAgent",
+        "description": "Self-hosted VPS control plane and Remote MCP Gateway. Let your AI agent deploy isolated apps on an Ubuntu VPS with scoped passes and human approvals.",
+        "url": "https://vpsagent.sgdev.es/",
+        "image": "https://vpsagent.sgdev.es/share.jpg",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Ubuntu 22.04 LTS, Ubuntu 24.04 LTS",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "codeRepository": "https://github.com/VPSAgent/vpsagent",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to content</a>
+    <div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="page">
@@ -48,10 +72,12 @@
           </a>
 
           <nav class="nav-right" aria-label="Primary">
-            <a href="#clients" class="nav-link">Clients</a>
-            <a href="#security" class="nav-link">Approvals</a>
-            <a href="#isolation" class="nav-link">Isolation</a>
-            <a href="#install" class="nav-link">Install</a>
+            <div class="nav-links" id="nav-menu">
+              <a href="#clients" class="nav-link">Clients</a>
+              <a href="#security" class="nav-link">Approvals</a>
+              <a href="#isolation" class="nav-link">Isolation</a>
+              <a href="#install" class="nav-link">Install</a>
+            </div>
             <a
               href="https://github.com/VPSAgent/vpsagent"
               target="_blank"
@@ -64,7 +90,20 @@
               </svg>
               <span>GitHub</span>
             </a>
-            <a href="#install" class="btn btn-primary nav-cta">Install on Ubuntu</a>
+            <a href="#install" class="btn btn-primary nav-cta">Install<span class="nav-cta-extra"> on Ubuntu</span></a>
+            <button
+              type="button"
+              class="nav-toggle"
+              id="nav-toggle"
+              aria-expanded="false"
+              aria-controls="nav-menu"
+              aria-label="Open section menu"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path class="nav-toggle-open" d="M4 7h16M4 12h16M4 17h16" />
+                <path class="nav-toggle-close" d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
           </nav>
         </div>
       </header>
@@ -363,7 +402,7 @@
                         </div>
                       </div>
 
-                      <div class="dash-table">
+                      <div class="dash-table" id="dash-audit-list">
                         <div class="dash-audit-row">
                           <span>mcp.deploy_app(docs-portal) · Safe Auto-Deploy</span>
                           <span class="dash-status-cell dash-status-cell--ok">Succeeded</span>
@@ -373,7 +412,7 @@
                           <span class="dash-status-cell dash-status-cell--ok">Approved</span>
                         </div>
                         <div class="dash-audit-row">
-                          <span>mcp.host_command(rm -rf /) · Blocked by bridge allowlist</span>
+                          <span>mcp.run_host_command(rm -rf /) · Blocked: Look Only pass</span>
                           <span class="dash-status-cell dash-status-cell--warn">Denied</span>
                         </div>
                       </div>
@@ -386,7 +425,7 @@
                           <div class="dash-head-title">AI keys &amp; MCP gateway</div>
                           <div class="dash-head-sub">Endpoint: <code>https://vps.yourdomain.com/mcp</code> · SHA-256 hashed <code>vpsmcp_*</code> visitor passes</div>
                         </div>
-                        <span class="dash-status-ok">28 MCP tools active</span>
+                        <span class="dash-status-ok">33 MCP tools active</span>
                       </div>
 
                       <div class="dash-table">
@@ -469,6 +508,22 @@
                       <span id="wb-copy-label">Copy snippet</span>
                     </button>
                   </div>
+                  <div class="wb-domain">
+                    <label class="wb-domain-label" for="wb-domain-input">Your dashboard domain</label>
+                    <input
+                      class="wb-domain-input"
+                      id="wb-domain-input"
+                      type="text"
+                      inputmode="url"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      maxlength="253"
+                      placeholder="vps.yourdomain.com"
+                      aria-describedby="wb-domain-hint"
+                    />
+                    <span class="wb-domain-hint" id="wb-domain-hint">Fills every snippet. Stays in this browser.</span>
+                  </div>
                   <pre class="wb-pre"><code id="wb-code">claude mcp add --transport http vpsagent https://vps.yourdomain.com/mcp \
   --header "Authorization: Bearer vpsmcp_your_scoped_key"</code></pre>
                 </div>
@@ -480,7 +535,7 @@
                   </div>
                   <div class="wb-spec-item">
                     <div class="wb-spec-label">Available tools</div>
-                    <div class="wb-spec-value">28 structured server &amp; deploy tools</div>
+                    <div class="wb-spec-value">33 structured server, app &amp; deploy tools</div>
                   </div>
                   <div class="wb-spec-item">
                     <div class="wb-spec-label">Permission levels</div>
@@ -512,17 +567,23 @@
                 <div class="pipe-title">External AI Agent</div>
                 <div class="pipe-desc">Sends structured MCP tool call with scoped bearer pass</div>
               </div>
-              <div class="pipe-arrow" aria-hidden="true">→</div>
+              <div class="pipe-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16" /><path d="m14 6 6 6-6 6" /></svg>
+              </div>
               <div class="pipe-node">
                 <div class="pipe-title">Hono Control API</div>
                 <div class="pipe-desc">Checks scope, redacts secrets, queues risky actions</div>
               </div>
-              <div class="pipe-arrow" aria-hidden="true">→</div>
+              <div class="pipe-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16" /><path d="m14 6 6 6-6 6" /></svg>
+              </div>
               <div class="pipe-node pipe-node--accent">
                 <div class="pipe-title">Unix Socket Bridge</div>
                 <div class="pipe-desc">Allowlisted host Python daemon with zero docker.sock mounts</div>
               </div>
-              <div class="pipe-arrow" aria-hidden="true">→</div>
+              <div class="pipe-arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16" /><path d="m14 6 6 6-6 6" /></svg>
+              </div>
               <div class="pipe-node">
                 <div class="pipe-title">Isolated App</div>
                 <div class="pipe-desc">Hardened container + Caddy 2 HTTPS certificate</div>
@@ -544,7 +605,7 @@
                   </button>
                   <button type="button" class="gate-scen" id="gate-tab-blocked" role="tab" aria-selected="false" aria-controls="gate-panel" tabindex="-1" data-scenario="blocked">
                     <span class="gate-scen-title">Run raw shell command</span>
-                    <span class="gate-scen-meta">host_command · Blocked by bridge</span>
+                    <span class="gate-scen-meta">run_host_command · Look Only pass</span>
                   </button>
                 </div>
               </div>
@@ -555,7 +616,7 @@
                     <div class="gate-req-title" id="gate-title">deploy_app · billing-api</div>
                     <div class="gate-req-sub" id="gate-sub">Requested by Claude Code · Scope: Ask Me First</div>
                   </div>
-                  <span class="dash-status-cell dash-status-cell--warn" id="gate-status">Waiting for approval</span>
+                  <span class="dash-status-cell dash-status-cell--warn" id="gate-status" aria-live="polite">Waiting for approval</span>
                 </div>
 
                 <div class="gate-rows" id="gate-rows">
@@ -583,6 +644,7 @@
                     <button type="button" class="dash-btn-inline dash-btn-reject" id="gate-reject">Reject</button>
                     <button type="button" class="dash-btn-inline dash-btn-approve" id="gate-approve">Approve &amp; execute</button>
                   </div>
+                  <button type="button" class="dash-btn-inline dash-btn-reject" id="gate-replay" hidden>Replay request</button>
                 </div>
               </div>
             </div>
@@ -688,7 +750,7 @@
                   <span class="prompt" aria-hidden="true">$</span>
                   <code id="term-cmd">curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash</code>
                 </div>
-                <div class="term-output">
+                <div class="term-output" id="term-output">
                   <div class="term-out-row">
                     <span class="term-ok" aria-hidden="true">✓</span>
                     <span>Docker Engine + Compose v2 verified</span>

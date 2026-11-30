@@ -7,12 +7,34 @@
 	root * /srv
 	encode zstd gzip
 
-	@static path /icons/* /fonts/* /share.jpg /favicon.svg
-	header @static Cache-Control "public, max-age=31536000, immutable"
-	header /*.html Cache-Control "public, max-age=300"
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	# Fonts are versioned by filename and never change in place.
+	header /fonts/* Cache-Control "public, max-age=31536000, immutable"
+	# Images keep stable names, so cache them for a week rather than forever.
+	@images path /icons/* /share.jpg /favicon.svg
+	header @images Cache-Control "public, max-age=604800"
 	header / Cache-Control "public, max-age=300"
+	header /*.html Cache-Control "public, max-age=300"
 	header /*.css Cache-Control "public, max-age=3600"
 	header /*.js Cache-Control "public, max-age=3600"
+	header /*.txt Cache-Control "public, max-age=3600"
+	header /*.xml Cache-Control "public, max-age=3600"
 
 	file_server
+
+	handle_errors 404 {
+		# Never let a long-lived cache rule above pin a missing asset.
+		header Cache-Control "no-store"
+		rewrite * /404.html
+		file_server
+	}
 }
