@@ -6,7 +6,7 @@
     <title>VPSAgent | Give your AI agent a $5 VPS, safely.</title>
     <meta
       name="description"
-      content="Self-hosted VPS control plane and Remote MCP Gateway. Connect Claude Code, Codex, Cursor, Antigravity, OpenCode, or Grok to deploy isolated apps without root SSH keys or Docker socket exposure."
+      content="Self-hosted VPS control plane and Remote MCP Gateway. Connect Claude Code, Codex, Cursor, Antigravity, OpenCode, or any MCP agent to deploy isolated apps without root SSH keys or Docker socket exposure."
     />
     <link rel="canonical" href="https://vpsagent.sgdev.es/" />
     <meta property="og:type" content="website" />
@@ -28,11 +28,10 @@
       content="Self-hosted control plane and Remote MCP Gateway for Ubuntu VPSs. GNU AGPL-3.0 open source."
     />
     <meta name="twitter:image" content="https://vpsagent.sgdev.es/share.jpg" />
-    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="theme-color" content="#090b0a" />
     <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/ibm-plex-sans-var.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/saira-semi-condensed-600.woff2" />
+    <link rel="icon" href="icons/vpsagent.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/geist-latin-5.3.1.woff2" />
     <link rel="stylesheet" href="styles.css" />
     <script src="main.js" defer></script>
     <script type="application/ld+json">
@@ -54,27 +53,27 @@
   <body>
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="page">
       <header class="nav" id="site-nav">
         <div class="nav-inner">
           <a href="#top" class="nav-brand" aria-label="VPSAgent home">
             <img
-              src="icons/vpsagent-mark.svg"
+              src="icons/vpsagent.svg"
               alt=""
-              width="23"
+              width="24"
               height="24"
               class="brand-mark brand-mark--nav"
               aria-hidden="true"
             />
-            <span class="nav-brand-name">VPSAGENT</span>
+            <span class="nav-brand-name">VPSAgent</span>
           </a>
 
           <nav class="nav-right" aria-label="Primary">
             <div class="nav-links" id="nav-menu">
-              <a href="#clients" class="nav-link">Clients</a>
-              <a href="#security" class="nav-link">Approvals</a>
+              <a href="#demo" class="nav-link">Demo</a>
+              <a href="#clients" class="nav-link">Integrations</a>
+              <a href="#security" class="nav-link">Security</a>
               <a href="#isolation" class="nav-link">Isolation</a>
               <a href="#install" class="nav-link">Install</a>
             </div>
@@ -88,9 +87,11 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
               </svg>
-              <span>Star</span>
+              <span>Star on GitHub</span>
             </a>
-            <a href="#install" class="btn btn-primary nav-cta">Install<span class="nav-cta-extra"> on Ubuntu</span></a>
+            <a href="#install" class="btn btn-primary nav-cta">Get started
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </a>
             <button
               type="button"
               class="nav-toggle"
@@ -109,37 +110,82 @@
       </header>
 
       <main class="main" id="top">
-        <!-- 1. Hero + Interactive 4-Tab VPSAgent Control Plane Showcase -->
-        <section class="hero">
+        <section class="hero" aria-labelledby="hero-title">
           <div class="container hero-inner">
-            <h1 class="display hero-title" data-rise style="--d: 0.04s">
-              Give your AI agent a $5 VPS, safely.
-            </h1>
-
-            <p class="hero-sub" data-rise style="--d: 0.1s">
-              Connect Claude Code, Codex, Cursor, or Antigravity to your Ubuntu server over a scoped HTTPS URL, with human approvals and zero Docker socket access.
-            </p>
-
-            <div class="hero-actions" data-rise style="--d: 0.16s">
-              <a href="#install" class="btn btn-primary btn-lg">Install on Ubuntu</a>
-              <button type="button" class="hero-cmd-copy" id="hero-copy-btn" aria-label="Copy one-line Ubuntu install command">
-                <span class="hero-cmd-prompt" aria-hidden="true">$</span>
-                <code class="hero-cmd-text">curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash</code>
-                <span class="hero-cmd-status" id="hero-copy-label">Copy</span>
-              </button>
-              <a href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer" class="hero-star">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>
-                <span>Free &amp; open source. Star it on GitHub</span>
-              </a>
+            <div class="hero-copy">
+              <a class="hero-tag" href="#star" data-rise>Open source <span>/</span> Self-hosted</a>
+              <h1 class="display hero-title" id="hero-title" data-rise style="--d: 0.06s">Give your AI agent<br />a $5 VPS, <em>safely.</em></h1>
+              <p class="hero-sub" data-rise style="--d: 0.12s">
+                Let your AI agent deploy and manage apps on your own server. You control permissions, approve changes, and keep root access to yourself.
+              </p>
+              <div class="hero-actions" data-rise style="--d: 0.18s">
+                <div class="install-action">
+                  <a href="#install" class="btn btn-primary btn-lg">
+                    <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+                    Install on Ubuntu
+                  </a>
+                  <button type="button" id="hero-copy-btn" aria-label="Copy one-line Ubuntu install command">
+                    <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg>
+                    <span id="hero-copy-label">Copy command</span>
+                  </button>
+                </div>
+                <a class="btn btn-lg btn-preview" href="#demo">
+                  <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.85L20 11.15a1 1 0 0 1 0 1.7l-12.5 7.5a1 1 0 0 1-1.5-.85Z"/></svg>
+                  Try demo
+                </a>
+              </div>
             </div>
+            <aside class="request" aria-label="Interactive deployment demo" data-rise style="--d: 0.14s">
+              <div class="request-bar">
+                <div class="dash-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span>ubuntu-lon-01</span>
+                <span class="request-demo">Demo</span>
+              </div>
+              <div class="request-body">
+                <div class="request-agent">
+                  <img src="icons/claude.svg" alt="" width="22" height="22" />
+                  Claude Code <code>deploy_app</code>
+                </div>
+                <p>Deploy <strong>analytics-api</strong> to production</p>
+                <dl>
+                  <div><dt>Source</dt><dd>acme/analytics-api<span>@main</span></dd></div>
+                  <div><dt>Network</dt><dd>Isolated bridge</dd></div>
+                  <div><dt>Database</dt><dd>Private Postgres 16</dd></div>
+                  <div><dt>HTTPS</dt><dd>analytics.yourdomain.com</dd></div>
+                </dl>
+              </div>
+              <div class="request-footer">
+                <span id="request-status" data-state="pending">Awaiting approval</span>
+                <div id="request-actions">
+                  <button type="button" class="dash-btn-inline dash-btn-reject" id="request-reject">Reject</button>
+                  <button type="button" class="dash-btn-inline dash-btn-approve" id="request-approve">Approve</button>
+                </div>
+                <button type="button" class="dash-btn-inline dash-btn-reject" id="request-reset" hidden>Reset demo</button>
+              </div>
+            </aside>
+          </div>
+        </section>
 
-            <!-- Interactive 4-Tab VPSAgent Dashboard Showcase (Sidebar Architecture) -->
-            <div class="hero-stage" data-rise style="--d: 0.22s">
-              <div class="stage-corner sc-tl" aria-hidden="true"></div>
-              <div class="stage-corner sc-tr" aria-hidden="true"></div>
-              <div class="stage-corner sc-bl" aria-hidden="true"></div>
-              <div class="stage-corner sc-br" aria-hidden="true"></div>
+        <nav class="compat" aria-label="AI client setup shortcuts">
+          <div class="container compat-inner">
+            <span>Works with</span>
+            <a href="#clients" data-setup="claude"><img src="icons/claude.svg" alt="" />Claude Code</a>
+            <a href="#clients" data-setup="codex"><img src="icons/openai.svg" alt="" />Codex</a>
+            <a href="#clients" data-setup="cursor"><img src="icons/cursor.svg" alt="" />Cursor</a>
+            <a href="#clients" data-setup="antigravity"><img src="icons/antigravity.svg" alt="" />Antigravity</a>
+            <a href="#clients" data-setup="opencode"><img src="icons/opencode.svg" alt="" />OpenCode</a>
+            <a href="#clients" data-setup="any"><img src="icons/mcp.svg" alt="" />Any MCP Agent</a>
+          </div>
+        </nav>
 
+        <section id="demo" class="section-band">
+          <div class="container">
+            <div class="section-head">
+              <span class="eyebrow">Interactive demo</span>
+              <h2 class="display">Your server at a glance.</h2>
+              <p>Explore a sample dashboard. Check resource usage, review a deployment, or see what each agent can access.</p>
+            </div>
+            <div class="demo-stage">
               <div class="dash-frame">
                 <div class="dash-chrome">
                   <div class="dash-dots" aria-hidden="true">
@@ -156,14 +202,14 @@
                   <aside class="dash-sidebar">
                     <div class="dash-app-brand">
                       <img
-                        src="icons/vpsagent-mark-sm.svg"
+                        src="icons/vpsagent.svg"
                         alt=""
                         width="18"
                         height="18"
                         class="brand-mark"
                         aria-hidden="true"
                       />
-                      <span class="dash-app-title">VPSAGENT</span>
+                      <span class="dash-app-title">VPSAgent</span>
                     </div>
 
                     <div class="dash-tabs" role="tablist" aria-label="Interactive VPSAgent Dashboard preview" aria-orientation="vertical">
@@ -239,7 +285,7 @@
                             <span>4.0 GB</span>
                           </div>
                           <div class="dash-metric-val">1.6 GB</div>
-                          <div class="dash-metric-meta">40% used across 3 apartments</div>
+                          <div class="dash-metric-meta">40% used across <span data-app-count>3</span> apps</div>
                           <div class="dash-meter dash-meter--bright"><i style="width: 40%"></i></div>
                         </div>
                         <div class="dash-metric">
@@ -266,6 +312,17 @@
                             </button>
                           </div>
                           <div class="dash-app-list">
+                            <div class="dash-app-row" data-deployed hidden>
+                              <div class="dash-app-name-row">
+                                <span class="dash-dot" aria-hidden="true"></span>
+                                <span class="dash-app-slug">analytics-api</span>
+                                <span class="dash-app-domain">analytics.yourdomain.com</span>
+                              </div>
+                              <div class="dash-app-right">
+                                <span class="dash-meta-mono">postgres-16</span>
+                                <span class="dash-status-cell dash-status-cell--ok">Running</span>
+                              </div>
+                            </div>
                             <div class="dash-app-row">
                               <div class="dash-app-name-row">
                                 <span class="dash-dot" aria-hidden="true"></span>
@@ -329,7 +386,7 @@
                             </div>
                             <div class="dash-bridge-row">
                               <span>Caddy Auto-TLS</span>
-                              <strong>3 certificates valid</strong>
+                              <strong><span data-app-count>3</span> certificates valid</strong>
                             </div>
                           </div>
                         </div>
@@ -343,7 +400,7 @@
                           <div class="dash-head-title">Locked apartment apps</div>
                           <div class="dash-head-sub">Every app runs with dropped capabilities, isolated bridge networking, and encrypted .env secrets.</div>
                         </div>
-                        <span class="dash-status-ok">3 apps isolated</span>
+                        <span class="dash-status-ok"><span data-app-count>3</span> apps isolated</span>
                       </div>
 
                       <div class="dash-table">
@@ -352,6 +409,15 @@
                           <span class="dash-table-hide-sm">Domain &amp; companion</span>
                           <span class="dash-table-hide-sm">Sandbox caps</span>
                           <span>Status</span>
+                        </div>
+                        <div class="dash-table-row" data-deployed hidden>
+                          <div>
+                            <div class="dash-app-slug">analytics-api</div>
+                            <div class="dash-app-domain">github.com/acme/analytics-api@main</div>
+                          </div>
+                          <span class="dash-table-hide-sm">analytics.yourdomain.com · Postgres 16</span>
+                          <span class="dash-table-hide-sm"><code>cap_drop: ALL</code> · 0.5 CPU</span>
+                          <span class="dash-status-cell dash-status-cell--ok">Running</span>
                         </div>
                         <div class="dash-table-row">
                           <div>
@@ -470,9 +536,10 @@
         <section id="clients" class="section-band">
           <div class="container">
             <div class="section-head">
-              <h2 class="display">Works with every AI client you already use.</h2>
+              <span class="eyebrow">Integrations</span>
+              <h2 class="display">Connect your coding agent.</h2>
               <p>
-                No built-in chat bloat or extra LLM bills. Generate a scoped visitor pass, paste one HTTPS snippet into your coding agent, and deploy directly from your editor or terminal.
+                Choose your MCP client and enter your dashboard domain. Replace the example key with a scoped visitor pass from VPSAgent.
               </p>
             </div>
 
@@ -499,7 +566,7 @@
                   <span>OpenCode</span>
                 </button>
                 <button type="button" class="wb-tab" id="wb-tab-any" role="tab" aria-selected="false" aria-controls="wb-panel" tabindex="-1" data-client="any">
-                  <img src="icons/grok.svg" alt="" width="20" height="20" />
+                  <img src="icons/mcp.svg" alt="" width="20" height="20" />
                   <span>Any MCP Agent</span>
                 </button>
               </div>
@@ -559,9 +626,10 @@
         <section id="security" class="section-band">
           <div class="container">
             <div class="section-head">
-              <h2 class="display">AI proposes the change. You sign off before it ships.</h2>
+              <span class="eyebrow">Security</span>
+              <h2 class="display">Decide what needs approval.</h2>
               <p>
-                Core containers never mount <code>/var/run/docker.sock</code>. Every Docker and Caddy command passes through an allowlisted Python Runtime Bridge on a private host Unix socket, and risky actions pause for your click.
+                Each visitor pass sets limits on what an agent can do. Try a request to see when it runs, waits for your approval, or gets blocked.
               </p>
             </div>
 
@@ -659,9 +727,10 @@
         <section id="isolation" class="section-band">
           <div class="container">
             <div class="section-head">
-              <h2 class="display">Every app lives behind its own locked door.</h2>
+              <span class="eyebrow">Isolation</span>
+              <h2 class="display">One server. Separate apps.</h2>
               <p>
-                Built for affordable 1 to 2 GB Ubuntu servers without sacrificing defense-in-depth between projects.
+                Give each app its own network, secrets, and resource limits, even on a small Ubuntu server.
               </p>
             </div>
 
@@ -731,9 +800,10 @@
         <section id="install" class="section-band">
           <div class="container">
             <div class="section-head">
-              <h2 class="display">Up and running in two minutes.</h2>
+              <span class="eyebrow">Installation</span>
+              <h2 class="display">Start with one command.</h2>
               <p>
-                Install on a fresh $5 Ubuntu 22.04 or 24.04 LTS server with one command. No cloud account required.
+                Run the installer on a fresh Ubuntu 22.04 or 24.04 LTS server. Then open an SSH tunnel from your computer to finish setup privately.
               </p>
             </div>
 
@@ -781,7 +851,7 @@
                 <p>Lightweight Node.js Control API, SQLite WAL, Python bridge, and Caddy 2 with zero external database servers needed.</p>
               </div>
               <div class="pillar">
-                <h3>Private Step 1 onboarding</h3>
+                <h3>Private setup</h3>
                 <p>Even without a domain ready, finish setup through a localhost SSH tunnel so credentials never cross plaintext HTTP.</p>
               </div>
               <div class="pillar">
@@ -797,15 +867,10 @@
           <div class="container star-inner">
             <div class="star-copy">
               <p class="star-kicker">Open source · GNU AGPL-3.0</p>
-              <h2 class="display" id="star-title">If VPSAgent looks useful, star it on GitHub.</h2>
+              <h2 class="display" id="star-title">Built in the open.</h2>
               <p class="star-sub">
-                VPSAgent is free, self-hosted, and built in the open. A star takes two seconds, helps other developers find a safe way to give their AI agent a server, and keeps the project moving.
+                VPSAgent is free to self-host. Read the source, audit the runtime bridge, or star the project to help other developers find it.
               </p>
-              <ul class="star-points">
-                <li>Get release updates for new MCP tools and hardening rules</li>
-                <li>Help the project reach more self-hosters</li>
-                <li>Every bridge allowlist and container flag is open to audit</li>
-              </ul>
               <div class="star-actions">
                 <a href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg star-btn">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg>
@@ -876,15 +941,14 @@
         <div class="footer-inner">
           <div class="footer-brand">
             <img
-              src="icons/vpsagent-mark-sm.svg"
+              src="icons/vpsagent.svg"
               alt=""
               width="16"
               height="16"
               class="brand-mark"
               aria-hidden="true"
             />
-            <span class="footer-brand-name">VPSAGENT</span>
-            <span class="footer-brand-meta">· Safe Ubuntu control plane &amp; Remote MCP Gateway</span>
+            <span class="footer-brand-name">VPSAgent</span>
           </div>
 
           <nav class="footer-links" aria-label="Footer">

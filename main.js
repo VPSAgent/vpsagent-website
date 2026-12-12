@@ -121,11 +121,13 @@
   function flashLabel(labelEl, text, defaultText) {
     if (!labelEl) return;
     clearTimeout(labelTimers.get(labelEl));
+    labelEl.classList.add("is-feedback");
     labelEl.textContent = text;
     labelTimers.set(
       labelEl,
       setTimeout(function () {
         labelEl.textContent = defaultText;
+        labelEl.classList.remove("is-feedback");
       }, 1800)
     );
   }
@@ -234,7 +236,7 @@
   var heroCopyLabel = document.getElementById("hero-copy-label");
   if (heroCopyBtn) {
     heroCopyBtn.addEventListener("click", function () {
-      copyText(ONE_LINE_INSTALL, heroCopyLabel, "Copy");
+      copyText(ONE_LINE_INSTALL, heroCopyLabel, "Copy command");
     });
   }
 
@@ -261,8 +263,6 @@
   var dashApprovalItem = document.getElementById("dash-approval-item");
   var dashResetDemo = document.getElementById("dash-reset-demo");
   var dashOverviewAlert = document.getElementById("dash-overview-alert");
-  var dashApproveBtn = document.getElementById("dash-approve-btn");
-  var dashRejectBtn = document.getElementById("dash-reject-btn");
   var dashAuditList = document.getElementById("dash-audit-list");
   var dashAuditEntry = null;
 
@@ -298,6 +298,18 @@
       return;
     }
     var decided = state !== "pending";
+    var deployed = state === "approved";
+    var status = document.getElementById("request-status");
+    status.dataset.state = state;
+    status.textContent = deployed ? "Deployment approved" : decided ? "Deployment rejected" : "Awaiting approval";
+    document.getElementById("request-actions").hidden = decided;
+    document.getElementById("request-reset").hidden = !decided;
+    document.querySelectorAll("[data-deployed]").forEach(function (row) {
+      row.hidden = !deployed;
+    });
+    document.querySelectorAll("[data-app-count]").forEach(function (count) {
+      count.textContent = deployed ? "4" : "3";
+    });
     dashApprovalItem.classList.toggle("is-approved", state === "approved");
     dashApprovalItem.classList.toggle("is-rejected", state === "rejected");
     dashApprovalActions.hidden = decided;
@@ -326,24 +338,24 @@
     }
   }
 
-  if (dashApproveBtn) {
-    dashApproveBtn.addEventListener("click", function () {
+  // The hero and dashboard share a single simulated request and audit history.
+  function bindApproval(approve, reject, reset) {
+    if (!approve || !reject || !reset) return;
+    approve.addEventListener("click", function () {
       setDashApprovalState("approved");
-      if (dashResetDemo) dashResetDemo.focus();
+      reset.focus();
     });
-  }
-  if (dashRejectBtn) {
-    dashRejectBtn.addEventListener("click", function () {
+    reject.addEventListener("click", function () {
       setDashApprovalState("rejected");
-      if (dashResetDemo) dashResetDemo.focus();
+      reset.focus();
     });
-  }
-  if (dashResetDemo) {
-    dashResetDemo.addEventListener("click", function () {
+    reset.addEventListener("click", function () {
       setDashApprovalState("pending");
-      if (dashApproveBtn) dashApproveBtn.focus();
+      approve.focus();
     });
   }
+  bindApproval(document.getElementById("dash-approve-btn"), document.getElementById("dash-reject-btn"), dashResetDemo);
+  bindApproval(document.getElementById("request-approve"), document.getElementById("request-reject"), document.getElementById("request-reset"));
 
   // 4. Interactive Remote MCP Client Workbench
   var HOST_TOKEN = "{{HOST}}";
@@ -438,11 +450,17 @@
     renderSnippet();
   }
 
-  initTabs(document.querySelector(".workbench-tabs"), function (btn) {
+  var clientTabs = initTabs(document.querySelector(".workbench-tabs"), function (btn) {
     var id = btn.getAttribute("data-client");
     if (!id || !CLIENT_SNIPPETS[id]) return;
     currentClient = id;
     renderSnippet();
+  });
+
+  document.querySelectorAll("[data-setup]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (clientTabs) clientTabs.activateByAttr("data-client", link.dataset.setup);
+    });
   });
 
   if (wbDomainInput) {

@@ -4,13 +4,13 @@ Official static marketing website for **VPSAgent** ("Give your AI agent a $5 VPS
 
 ## Files
 
-- `index.html` — Marketing page sections, interactive 4-tab sidebar dashboard preview, MCP client workbench, zero-root pipeline, live action gate, and a "Star on GitHub" section (plus star prompts in the nav, hero, closing CTA, and footer)
-- `styles.css` — H4 White-on-Black monochrome architectural theme (`#0B0B0B` + `#FFFFFF`) with self-hosted `@font-face` rules and responsive layout
-- `main.js` — Dashboard approval demo (with audit log entry), ARIA tabs helper, MCP snippet switcher with a "your dashboard domain" personaliser (saved in `localStorage`), action gate simulator, per-mode install terminal, mobile section menu, active-section nav highlighting, and copy helpers with screen-reader announcements
+- `index.html` — Interactive deployment request, four-tab dashboard, MCP client shortcuts and workbench, approval simulator, isolation details, installation, and GitHub links
+- `styles.css` — Graphite and lime theme with self-hosted fonts, responsive layout, and reduced-motion support
+- `main.js` — Shared hero and dashboard demo state (including app counts and audit history), ARIA tabs, MCP snippets with a local dashboard domain preference, action gate simulator, installation modes, mobile navigation, and clipboard helpers
 - `404.html` — Not-found page served by Caddy for any missing path
 - `robots.txt`, `sitemap.xml` — Crawling hints for `https://vpsagent.sgdev.es/`
-- `fonts/` — Self-hosted IBM Plex Sans (one variable `wght` 100–700 file), IBM Plex Mono 400/500, and Saira Semi Condensed 600 WOFF2 subsets plus OFL license texts
-- `favicon.svg` & `icons/` — Pixel-V brand mark (large halftone + small lattice) and supported AI MCP client logos
+- `fonts/` — The page uses self-hosted Geist variable and IBM Plex Mono 400/500 WOFF2 subsets. OFL licenses are included.
+- `icons/` — Shared solid V brand mark and favicon, MCP logo, and supported client logos
 - `share.jpg` — 1200×630 Open Graph social preview card
 - `Dockerfile`, `Caddyfile.container`, `docker-compose.yml` — Static Caddy container (port `8080`) with a strict Content-Security-Policy and other security headers, cache rules, a 404 handler, and a container healthcheck
 
