@@ -31,19 +31,11 @@
     }
   }
 
-  // 1. Sticky navbar: scrolled state, mobile menu, and active section
+  // 1. Navigation: mobile menu and current section
   var nav = document.getElementById("site-nav");
   var navToggle = document.getElementById("nav-toggle");
   var navMenu = document.getElementById("nav-menu");
-  var mobileNavQuery = window.matchMedia("(max-width: 760px)");
-
-  if (nav) {
-    var updateNav = function () {
-      nav.classList.toggle("is-scrolled", window.scrollY > 8);
-    };
-    updateNav();
-    window.addEventListener("scroll", updateNav, { passive: true });
-  }
+  var mobileNavQuery = window.matchMedia("(max-width: 940px)");
 
   function setMenuOpen(open, restoreFocus) {
     if (!nav || !navToggle) return;
@@ -184,6 +176,11 @@
         t.setAttribute("aria-selected", active ? "true" : "false");
         t.setAttribute("tabindex", active ? "0" : "-1");
       });
+      tabs.forEach(function (t) {
+        // Tabs may share one panel (the snippets) or own one each (the dashboard).
+        var own = document.getElementById(t.getAttribute("aria-controls"));
+        if (own) own.hidden = t.getAttribute("aria-controls") !== tab.getAttribute("aria-controls");
+      });
       var panelId = tab.getAttribute("aria-controls");
       if (panelId && tab.id) {
         var panel = document.getElementById(panelId);
@@ -219,183 +216,169 @@
       });
     });
 
-    return {
-      activateByAttr: function (attr, value) {
-        var match = tabs.find(function (t) {
-          return t.getAttribute(attr) === value;
-        });
-        if (match) activate(match, false);
-      },
+    return function (id) {
+      var match = document.getElementById(id);
+      if (match) activate(match, false);
     };
   }
 
-  // 2. Hero one-line install copy button
-  var ONE_LINE_INSTALL =
-    "curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash";
-  var heroCopyBtn = document.getElementById("hero-copy-btn");
-  var heroCopyLabel = document.getElementById("hero-copy-label");
-  if (heroCopyBtn) {
-    heroCopyBtn.addEventListener("click", function () {
-      copyText(ONE_LINE_INSTALL, heroCopyLabel, "Copy command");
+  // 2. Hero install command
+  var INSTALL = "curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash";
+  var heroCopy = document.getElementById("hero-copy-btn");
+  if (heroCopy) {
+    heroCopy.addEventListener("click", function () {
+      copyText(INSTALL, document.getElementById("hero-copy-label"), "Copy install command");
     });
   }
 
-  // 3. Interactive Dashboard Tab Switcher & Approval Demo
-  var dashPanels = Array.from(document.querySelectorAll("[data-dash-panel]"));
-  var dashTabCtrl = initTabs(document.querySelector(".dash-tabs"), function (tab) {
-    var tabId = tab.getAttribute("data-dash-tab");
-    dashPanels.forEach(function (panel) {
-      panel.hidden = panel.getAttribute("data-dash-panel") !== tabId;
-    });
-  });
+  // 3. One simulated request, shared by the building and the sample dashboard.
+  // body[data-demo] drives the animation; [data-when] elements show per state.
+  var SPOKEN = {
+    pending: "Demo reset. Claude Code is asking to deploy analytics-api.",
+    approved: "Approved. analytics-api is moving in.",
+    rejected: "Rejected. Nothing was changed.",
+  };
 
-  Array.from(document.querySelectorAll("[data-jump-tab]")).forEach(function (btn) {
+  function setDemo(state) {
+    document.body.dataset.demo = state;
+    document.querySelectorAll("[data-when]").forEach(function (el) {
+      el.hidden = el.dataset.when.split(" ").indexOf(state) === -1;
+    });
+    document.querySelectorAll("[data-app-count]").forEach(function (el) {
+      el.textContent = state === "approved" ? "5" : "4";
+    });
+  }
+  setDemo("pending");
+
+  document.querySelectorAll("[data-decide]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-jump-tab");
-      if (id && dashTabCtrl) dashTabCtrl.activateByAttr("data-dash-tab", id);
+      var group = btn.closest(".ask, [role=tabpanel]");
+      setDemo(btn.dataset.decide);
+      announce(SPOKEN[btn.dataset.decide]);
+      // The clicked button is now hidden, so move focus to its replacement.
+      var next = Array.from(group.querySelectorAll("[data-decide]")).find(function (b) {
+        return !b.closest("[hidden]");
+      });
+      if (next) next.focus({ preventScroll: true });
     });
   });
 
-  var dashBadge = document.getElementById("dash-pending-badge");
-  var dashApprovalMeta = document.getElementById("dash-approval-meta");
-  var dashApprovalDesc = document.getElementById("dash-approval-desc");
-  var dashApprovalActions = document.getElementById("dash-approval-actions");
-  var dashApprovalItem = document.getElementById("dash-approval-item");
-  var dashResetDemo = document.getElementById("dash-reset-demo");
-  var dashOverviewAlert = document.getElementById("dash-overview-alert");
-  var dashAuditList = document.getElementById("dash-audit-list");
-  var dashAuditEntry = null;
+  var openDashTab = initTabs(document.querySelector(".dash-tabs"));
+  document.querySelectorAll("[data-open-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      openDashTab(btn.dataset.openTab);
+      document.getElementById(btn.dataset.openTab).focus();
+    });
+  });
 
-  // Prepend (or clear) the audit row produced by the owner's decision.
-  function setDashAuditEntry(text, statusText, statusClass) {
-    if (dashAuditEntry) {
-      dashAuditEntry.remove();
-      dashAuditEntry = null;
-    }
-    if (!dashAuditList || !text) return;
-    var row = document.createElement("div");
-    row.className = "dash-audit-row dash-audit-row--new";
-    var label = document.createElement("span");
-    label.textContent = text;
-    var status = document.createElement("span");
-    status.className = "dash-status-cell " + statusClass;
-    status.textContent = statusText;
-    row.appendChild(label);
-    row.appendChild(status);
-    dashAuditList.insertBefore(row, dashAuditList.firstChild);
-    dashAuditEntry = row;
+  // 4. Visitor passes. Mirrors the scope table in docs/02-architecture-and-security.md.
+  var PASSES = {
+    read: { name: "Read only", scope: "read-only", read: "run", deploy: "block", task: "block", delete: "block", host: "block" },
+    ask: { name: "Ask first", scope: "approval-required", read: "run", deploy: "wait", task: "wait", delete: "wait", host: "block" },
+    free: { name: "Deploy freely", scope: "safe-auto-deploy", read: "run", deploy: "run", task: "wait", delete: "wait", host: "block" },
+    trusted: { name: "Trusted", scope: "auto-approve", read: "run", deploy: "run", task: "run", delete: "run", host: "block" },
+    admin: { name: "Full admin", scope: "host-admin", read: "run", deploy: "run", task: "run", delete: "run", host: "run" },
+  };
+  var VERDICTS = { run: "Runs", wait: "Waits for you", block: "Blocked" };
+  var passes = document.getElementById("passes");
+
+  function renderPass(id) {
+    var pass = PASSES[id];
+    passes.dataset.scope = id;
+    document.getElementById("badge-name").textContent = pass.name;
+    document.getElementById("badge-scope").textContent = pass.scope;
+    document.querySelectorAll("#verdicts li").forEach(function (li) {
+      var verdict = pass[li.dataset.act];
+      var el = li.querySelector("b");
+      el.dataset.v = verdict;
+      el.textContent = VERDICTS[verdict];
+    });
+    document.getElementById("verdict-note").textContent =
+      id === "admin"
+        ? "You can only create this pass after switching on server commands over SSH."
+        : "Server commands are switched off on a new install, for every pass.";
   }
 
-  function setDashApprovalState(state) {
-    if (
-      !dashApprovalItem ||
-      !dashApprovalMeta ||
-      !dashApprovalDesc ||
-      !dashApprovalActions ||
-      !dashBadge ||
-      !dashResetDemo
-    ) {
-      return;
-    }
-    var decided = state !== "pending";
-    var deployed = state === "approved";
-    var status = document.getElementById("request-status");
-    status.dataset.state = state;
-    status.textContent = deployed ? "Deployment approved" : decided ? "Deployment rejected" : "Awaiting approval";
-    document.getElementById("request-actions").hidden = decided;
-    document.getElementById("request-reset").hidden = !decided;
-    document.querySelectorAll("[data-deployed]").forEach(function (row) {
-      row.hidden = !deployed;
+  if (passes) {
+    passes.addEventListener("change", function (e) {
+      renderPass(e.target.value);
+      var badge = passes.querySelector(".badge");
+      badge.classList.remove("swing");
+      void badge.offsetWidth; // Restart the animation.
+      badge.classList.add("swing");
+      var tally = { run: 0, wait: 0, block: 0 };
+      passes.querySelectorAll("[data-v]").forEach(function (el) {
+        tally[el.dataset.v]++;
+      });
+      announce(PASSES[e.target.value].name + ": " + tally.run + " run, " + tally.wait + " wait for you, " + tally.block + " blocked.");
     });
-    document.querySelectorAll("[data-app-count]").forEach(function (count) {
-      count.textContent = deployed ? "4" : "3";
-    });
-    dashApprovalItem.classList.toggle("is-approved", state === "approved");
-    dashApprovalItem.classList.toggle("is-rejected", state === "rejected");
-    dashApprovalActions.hidden = decided;
-    dashBadge.textContent = decided ? "0" : "1";
-    dashBadge.classList.toggle("is-zero", decided);
-    dashResetDemo.hidden = !decided;
-    if (dashOverviewAlert) dashOverviewAlert.hidden = decided;
-
-    if (state === "pending") {
-      dashApprovalMeta.textContent = "Pending · deploy_app · Claude Code (ask-first pass)";
-      dashApprovalDesc.innerHTML =
-        "Build <strong>analytics-api</strong> from Dockerfile, allocate isolated bridge network, bind <code>analytics.yourdomain.com</code>, and redact 4 secret env keys from logs.";
-      setDashAuditEntry(null);
-    } else if (state === "approved") {
-      dashApprovalMeta.textContent = "Approved · Executed via /run/vpsagent/runtime-bridge.sock";
-      dashApprovalDesc.innerHTML =
-        "<strong>analytics-api</strong> built cleanly and started with <code>cap_drop: ALL</code> on <code>https://analytics.yourdomain.com</code>.";
-      setDashAuditEntry("mcp.deploy_app(analytics-api) · Approved by owner", "Succeeded", "dash-status-cell--ok");
-      announce("Deployment approved. analytics-api is running.");
-    } else if (state === "rejected") {
-      dashApprovalMeta.textContent = "Rejected · Blocked before container build";
-      dashApprovalDesc.innerHTML =
-        "Denied <strong>analytics-api</strong> deployment request. No Docker image or Caddy route was modified.";
-      setDashAuditEntry("mcp.deploy_app(analytics-api) · Rejected by owner", "Rejected", "dash-status-cell--warn");
-      announce("Deployment rejected. Nothing was changed.");
-    }
+    // Browsers can restore a different radio after a reload.
+    var checked = passes.querySelector("input:checked");
+    if (checked) renderPass(checked.value);
   }
 
-  // The hero and dashboard share a single simulated request and audit history.
-  function bindApproval(approve, reject, reset) {
-    if (!approve || !reject || !reset) return;
-    approve.addEventListener("click", function () {
-      setDashApprovalState("approved");
-      reset.focus();
-    });
-    reject.addEventListener("click", function () {
-      setDashApprovalState("rejected");
-      reset.focus();
-    });
-    reset.addEventListener("click", function () {
-      setDashApprovalState("pending");
-      approve.focus();
+  // 5. Isolation facts light up the matching part of the drawing.
+  var iso = document.querySelector(".iso");
+  var facts = Array.from(document.querySelectorAll("[data-fact]"));
+  var pinned = null;
+
+  function showPart(id) {
+    if (id) iso.dataset.active = id;
+    else delete iso.dataset.active;
+    iso.querySelectorAll(".part").forEach(function (part) {
+      part.classList.toggle("on", part.dataset.part === id);
     });
   }
-  bindApproval(document.getElementById("dash-approve-btn"), document.getElementById("dash-reject-btn"), dashResetDemo);
-  bindApproval(document.getElementById("request-approve"), document.getElementById("request-reject"), document.getElementById("request-reset"));
 
-  // 4. Interactive Remote MCP Client Workbench
+  facts.forEach(function (btn) {
+    btn.addEventListener("mouseenter", function () {
+      showPart(btn.dataset.fact);
+    });
+    btn.addEventListener("mouseleave", function () {
+      showPart(pinned);
+    });
+    btn.addEventListener("click", function () {
+      pinned = pinned === btn.dataset.fact ? null : btn.dataset.fact;
+      facts.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.dataset.fact === pinned ? "true" : "false");
+      });
+      showPart(pinned);
+    });
+  });
+
+  // 6. MCP client snippets
   var HOST_TOKEN = "{{HOST}}";
   var DEFAULT_HOST = "vps.yourdomain.com";
   var DOMAIN_KEY = "vpsagent-site:dashboard-domain";
 
   var CLIENT_SNIPPETS = {
     claude: {
-      file: "claude mcp add (terminal)",
-      transport: "Streamable HTTP (POST /mcp)",
+      file: "Run in your terminal",
       code:
         'claude mcp add --transport http vpsagent https://{{HOST}}/mcp \\\n  --header "Authorization: Bearer vpsmcp_your_scoped_key"',
     },
     codex: {
       file: "~/.codex/config.toml",
-      transport: "Remote HTTP MCP with Bearer token",
       code:
-        '[mcp_servers.vpsagent]\nurl = "https://{{HOST}}/mcp"\nbearer_token_env_var = "VPSAGENT_MCP_KEY"',
+        '[mcp_servers.vpsagent]\nurl = "https://{{HOST}}/mcp"\nbearer_token_env_var = "VPSAGENT_MCP_TOKEN"',
     },
     cursor: {
       file: ".cursor/mcp.json",
-      transport: "Remote HTTP MCP JSON config",
       code:
         '{\n  "mcpServers": {\n    "vpsagent": {\n      "url": "https://{{HOST}}/mcp",\n      "headers": {\n        "Authorization": "Bearer vpsmcp_your_scoped_key"\n      }\n    }\n  }\n}',
     },
     antigravity: {
       file: "mcp_config.json",
-      transport: "Scoped visitor pass over HTTPS",
       code:
         '{\n  "mcpServers": {\n    "vpsagent": {\n      "serverUrl": "https://{{HOST}}/mcp",\n      "headers": {\n        "Authorization": "Bearer vpsmcp_your_scoped_key"\n      }\n    }\n  }\n}',
     },
     opencode: {
       file: "opencode.json",
-      transport: "Streamable HTTP remote server",
       code:
         '{\n  "mcp": {\n    "vpsagent": {\n      "type": "remote",\n      "url": "https://{{HOST}}/mcp",\n      "headers": {\n        "Authorization": "Bearer vpsmcp_your_scoped_key"\n      }\n    }\n  }\n}',
     },
     any: {
-      file: "Standard MCP HTTP endpoint",
-      transport: "POST /mcp · JSON-RPC 2.0",
+      file: "Any client that speaks Streamable HTTP",
       code:
         "POST https://{{HOST}}/mcp\nAuthorization: Bearer vpsmcp_your_scoped_key\nContent-Type: application/json\nAccept: application/json, text/event-stream",
     },
@@ -403,12 +386,7 @@
 
   var currentClient = "claude";
   var currentHost = DEFAULT_HOST;
-  var wbFile = document.getElementById("wb-file");
-  var wbCode = document.getElementById("wb-code");
-  var wbTransport = document.getElementById("wb-transport");
-  var wbCopyBtn = document.getElementById("wb-copy-btn");
-  var wbCopyLabel = document.getElementById("wb-copy-label");
-  var wbDomainInput = document.getElementById("wb-domain-input");
+  var domainInput = document.getElementById("wb-domain-input");
 
   // Accepts "vps.example.com", "https://vps.example.com/", or "vps.example.com:8443".
   // Returns a lowercase host[:port], "" for empty input, or null if invalid.
@@ -426,260 +404,70 @@
     return value;
   }
 
-  function snippetCode(id) {
-    return CLIENT_SNIPPETS[id].code.split(HOST_TOKEN).join(currentHost);
+  function snippetCode() {
+    return CLIENT_SNIPPETS[currentClient].code.split(HOST_TOKEN).join(currentHost);
   }
 
   function renderSnippet() {
-    var item = CLIENT_SNIPPETS[currentClient];
-    if (!item) return;
-    if (wbFile) wbFile.textContent = item.file;
-    if (wbCode) wbCode.textContent = snippetCode(currentClient);
-    if (wbTransport) wbTransport.textContent = item.transport;
+    document.getElementById("wb-file").textContent = CLIENT_SNIPPETS[currentClient].file;
+    document.getElementById("wb-code").textContent = snippetCode();
   }
 
-  function applyDomain(raw, persist) {
-    var host = normaliseHost(raw);
-    var invalid = host === null;
-    if (wbDomainInput) {
-      if (invalid) wbDomainInput.setAttribute("aria-invalid", "true");
-      else wbDomainInput.removeAttribute("aria-invalid");
-    }
+  function applyDomain(persist) {
+    var host = normaliseHost(domainInput.value);
+    if (host === null) domainInput.setAttribute("aria-invalid", "true");
+    else domainInput.removeAttribute("aria-invalid");
     currentHost = host || DEFAULT_HOST;
-    if (persist && !invalid) storageSet(DOMAIN_KEY, host);
+    if (persist && host !== null) storageSet(DOMAIN_KEY, host);
     renderSnippet();
   }
 
-  var clientTabs = initTabs(document.querySelector(".workbench-tabs"), function (btn) {
-    var id = btn.getAttribute("data-client");
-    if (!id || !CLIENT_SNIPPETS[id]) return;
-    currentClient = id;
+  var openClientTab = initTabs(document.querySelector(".bench-tabs"), function (tab) {
+    currentClient = tab.dataset.client;
     renderSnippet();
   });
 
   document.querySelectorAll("[data-setup]").forEach(function (link) {
     link.addEventListener("click", function () {
-      if (clientTabs) clientTabs.activateByAttr("data-client", link.dataset.setup);
+      openClientTab("wb-tab-" + link.dataset.setup);
     });
   });
 
-  if (wbDomainInput) {
-    var savedHost = normaliseHost(storageGet(DOMAIN_KEY));
-    if (savedHost) wbDomainInput.value = savedHost;
-    applyDomain(wbDomainInput.value, false);
-    wbDomainInput.addEventListener("input", function () {
-      applyDomain(wbDomainInput.value, true);
+  if (domainInput) {
+    domainInput.value = normaliseHost(storageGet(DOMAIN_KEY)) || "";
+    applyDomain(false);
+    domainInput.addEventListener("input", function () {
+      applyDomain(true);
     });
-  } else {
-    renderSnippet();
-  }
-
-  if (wbCopyBtn) {
-    wbCopyBtn.addEventListener("click", function () {
-      copyText(snippetCode(currentClient), wbCopyLabel, "Copy snippet");
+    document.getElementById("wb-copy-btn").addEventListener("click", function () {
+      copyText(snippetCode(), document.getElementById("wb-copy-label"), "Copy");
     });
   }
 
-  // 5. Interactive Action Gate Simulator
-  var GATE_SCENARIOS = {
-    deploy: {
-      title: "deploy_app · billing-api",
-      sub: "Requested by Claude Code · Scope: Ask Me First",
-      statusText: "Waiting for approval",
-      statusClass: "dash-status-cell--warn",
-      note: "Recorded in built-in SQLite WAL audit log",
-      interactive: true,
-      rows: [
-        ["Source", "github.com/acme/billing (Dockerfile build)"],
-        ["Container policy", "cap_drop: ALL · no-new-privileges · 0 docker.sock"],
-        ["Resource limits", "0.5 vCPU · 512m RAM · Private Postgres 16"],
-        ["Public route", "https://billing.yourdomain.com (Caddy Auto-TLS)"],
-      ],
-      approvedStatus: "Approved · Shipped via Runtime Bridge",
-      approvedNote: "Built & started on private bridge network",
-      rejectedStatus: "Rejected · Container not created",
-      rejectedNote: "Denied by owner · Bridge call skipped",
+  // 7. Install command
+  var MODES = {
+    tunnel: { cmd: INSTALL, note: "It ends by printing an SSH tunnel command and a private setup link." },
+    domain: {
+      cmd: INSTALL + " -s -- --domain vps.yourdomain.com --email you@yourdomain.com",
+      note: "Point the domain at your server first. It ends by printing a private https:// setup link.",
     },
-    env: {
-      title: "update_app_env · api-billing",
-      sub: "Requested by Cursor · Scope: Ask Me First (app-locked)",
-      statusText: "Waiting for approval",
-      statusClass: "dash-status-cell--warn",
-      note: "Secret values are encrypted at rest and redacted in logs",
-      interactive: true,
-      rows: [
-        ["Target app", "api-billing (locked to visitor pass)"],
-        ["Updated keys", "STRIPE_WEBHOOK_SECRET=[REDACTED]"],
-        ["Storage", "Encrypted in node:sqlite (WAL mode)"],
-        ["MCP response", "Confirmation only, secret value never echoed"],
-      ],
-      approvedStatus: "Approved · Encrypted & reloaded",
-      approvedNote: "Container restarted cleanly with scrubbed logs",
-      rejectedStatus: "Rejected · Environment unchanged",
-      rejectedNote: "Existing encrypted secrets preserved",
-    },
-    blocked: {
-      title: "run_host_command · rm -rf /var/lib/docker",
-      sub: "Requested by Monitoring Read Bot · Scope: Look Only",
-      statusText: "Denied by pass scope",
-      statusClass: "dash-status-cell--danger",
-      note: "Look Only passes can never run or even queue changes",
-      interactive: false,
-      rows: [
-        ["Pass scope", "Look Only (read-only)"],
-        ["Policy check", "Mutating tool rejected before the approval queue"],
-        ["Docker socket", "Never mounted in core containers"],
-        ["Audit event", "mcp.blocked_mutation · risk: high"],
-      ],
+    tailscale: {
+      cmd: INSTALL + " -s -- --tailscale",
+      note: "It connects the server to your private Tailscale network, so no domain is needed.",
     },
   };
+  var mode = "tunnel";
 
-  var activeScenario = "deploy";
-  var gateTitle = document.getElementById("gate-title");
-  var gateSub = document.getElementById("gate-sub");
-  var gateStatus = document.getElementById("gate-status");
-  var gateRows = document.getElementById("gate-rows");
-  var gateNote = document.getElementById("gate-note");
-  var gateActions = document.getElementById("gate-actions");
-  var gateApprove = document.getElementById("gate-approve");
-  var gateReject = document.getElementById("gate-reject");
-  var gateReplay = document.getElementById("gate-replay");
-
-  function setStatusBadge(el, text, cls) {
-    if (!el) return;
-    el.textContent = text;
-    el.className = "dash-status-cell " + cls;
-  }
-
-  function renderScenario(id) {
-    var sc = GATE_SCENARIOS[id];
-    if (!sc) return;
-    activeScenario = id;
-
-    if (gateTitle) gateTitle.textContent = sc.title;
-    if (gateSub) gateSub.textContent = sc.sub;
-    setStatusBadge(gateStatus, sc.statusText, sc.statusClass);
-    if (gateNote) gateNote.textContent = sc.note;
-
-    if (gateRows) {
-      gateRows.innerHTML = "";
-      sc.rows.forEach(function (pair) {
-        var row = document.createElement("div");
-        row.className = "gate-row";
-        var label = document.createElement("span");
-        label.textContent = pair[0];
-        var val = document.createElement("code");
-        val.textContent = pair[1];
-        row.appendChild(label);
-        row.appendChild(val);
-        gateRows.appendChild(row);
-      });
-    }
-
-    if (gateActions) gateActions.hidden = !sc.interactive;
-    if (gateReplay) gateReplay.hidden = true;
-  }
-
-  function decideGate(approved) {
-    var sc = GATE_SCENARIOS[activeScenario];
-    if (!sc || !sc.interactive) return;
-    setStatusBadge(
-      gateStatus,
-      approved ? sc.approvedStatus : sc.rejectedStatus,
-      approved ? "dash-status-cell--ok" : "dash-status-cell--danger"
-    );
-    if (gateNote) gateNote.textContent = approved ? sc.approvedNote : sc.rejectedNote;
-    // A decision is final: hide the buttons so it cannot be flipped, and offer a replay.
-    if (gateActions) gateActions.hidden = true;
-    if (gateReplay) {
-      gateReplay.hidden = false;
-      gateReplay.focus();
-    }
-  }
-
-  initTabs(document.querySelector(".gate-scenarios"), function (btn) {
-    var id = btn.getAttribute("data-scenario");
-    if (id) renderScenario(id);
+  initTabs(document.querySelector(".term-tabs"), function (tab) {
+    mode = tab.dataset.mode;
+    document.getElementById("term-cmd").textContent = MODES[mode].cmd;
+    document.getElementById("install-note").textContent = MODES[mode].note;
   });
 
-  if (gateApprove) {
-    gateApprove.addEventListener("click", function () {
-      decideGate(true);
-    });
-  }
-
-  if (gateReject) {
-    gateReject.addEventListener("click", function () {
-      decideGate(false);
-    });
-  }
-
-  if (gateReplay) {
-    gateReplay.addEventListener("click", function () {
-      renderScenario(activeScenario);
-      if (gateApprove) gateApprove.focus();
-    });
-  }
-
-  // 6. Ubuntu Install Terminal Switcher & Copy Helper
-  var INSTALL_OUTPUT = [
-    ["Docker Engine + Compose v2 verified", false],
-    ["vpsagent-runtime.service active (/run/vpsagent/runtime-bridge.sock)", false],
-    ["Hono Control API + React 19 UI + Caddy 2 healthy (0 docker.sock)", false],
-    ["Setup URL (SSH tunnel): http://127.0.0.1:3002", true],
-  ];
-
-  var INSTALL_MODES = {
-    curl: { cmd: ONE_LINE_INSTALL, output: INSTALL_OUTPUT },
-    git: {
-      cmd: 'git clone https://github.com/VPSAgent/vpsagent.git "$HOME/vpsagent" && sudo bash "$HOME/vpsagent/bootstrap/install.sh"',
-      output: INSTALL_OUTPUT,
-    },
-    tunnel: {
-      cmd: "ssh -N -L 3002:127.0.0.1:3002 ubuntu@YOUR_VPS_IP",
-      output: [
-        ["Run this on your laptop, not on the server", false],
-        ["Forwards local port 3002 to the setup UI bound to the VPS loopback", false],
-        ["Setup credentials never cross plaintext HTTP or a public port", false],
-        ["Open http://127.0.0.1:3002 to finish Step 1", true],
-      ],
-    },
-  };
-  var currentMode = "curl";
-  var termCmd = document.getElementById("term-cmd");
-  var termOutput = document.getElementById("term-output");
-  var termCopyBtn = document.getElementById("term-copy-btn");
-  var termCopyLabel = document.getElementById("term-copy-label");
-
-  function renderInstallOutput(rows) {
-    if (!termOutput) return;
-    termOutput.innerHTML = "";
-    rows.forEach(function (row) {
-      var line = document.createElement("div");
-      line.className = "term-out-row" + (row[1] ? " term-out-row--hi" : "");
-      var tick = document.createElement("span");
-      tick.className = "term-ok";
-      tick.setAttribute("aria-hidden", "true");
-      tick.textContent = "✓";
-      var text = document.createElement("span");
-      text.textContent = row[0];
-      line.appendChild(tick);
-      line.appendChild(text);
-      termOutput.appendChild(line);
-    });
-  }
-
-  initTabs(document.querySelector(".install-modes"), function (btn) {
-    var mode = btn.getAttribute("data-install-mode");
-    if (!mode || !INSTALL_MODES[mode]) return;
-    currentMode = mode;
-    if (termCmd) termCmd.textContent = INSTALL_MODES[mode].cmd;
-    renderInstallOutput(INSTALL_MODES[mode].output);
-  });
-
-  if (termCopyBtn) {
-    termCopyBtn.addEventListener("click", function () {
-      copyText(INSTALL_MODES[currentMode].cmd, termCopyLabel, "Copy command");
+  var termCopy = document.getElementById("term-copy-btn");
+  if (termCopy) {
+    termCopy.addEventListener("click", function () {
+      copyText(MODES[mode].cmd, document.getElementById("term-copy-label"), "Copy command");
     });
   }
 })();
