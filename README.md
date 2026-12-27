@@ -4,7 +4,7 @@ Official static marketing website for **VPSAgent** ("Give your AI agent a $5 VPS
 
 ## Files
 
-- `index.html` — The whole page: the building hero, visitor pass explorer, sample dashboard, isolation drawing, example prompts, MCP client snippets, installation, and links. The three illustrations are inline SVG so CSS and `main.js` can animate them
+- `index.html` — The whole page: the building hero, visitor pass explorer, several-servers street, sample dashboard, isolation drawing, example prompts, MCP client snippets, installation, and links. The illustrations are inline SVG so CSS and `main.js` can animate them
 - `styles.css` — Design tokens, layout, the hero animation, and reduced-motion support
 - `main.js` — Mobile navigation, ARIA tabs, the shared demo request, pass rules, isolation highlights, MCP snippets with a locally stored dashboard domain, install commands, and clipboard helpers
 - `404.html` — Not-found page served by Caddy for any missing path

@@ -197,6 +197,43 @@ button { cursor: pointer; background: none; border: 0; }
 .verdicts b[data-v="block"] { background: var(--ink); color: var(--white); }
 .verdicts .fine { margin-top: 16px; }
 
+/* Several servers */
+.servers { background: var(--red); padding-top: clamp(72px, 10vw, 136px); overflow: clip; }
+.servers .head { margin-bottom: 36px; }
+.street-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.street-tabs button { min-height: 48px; padding: 0 18px; border-radius: var(--r); font: 600 1.1875rem var(--display); letter-spacing: -0.01em; box-shadow: inset 0 0 0 2px var(--ink); }
+.street-tabs button:hover { background: #ff8b5e; }
+.street-tabs [aria-selected="true"], .street-tabs [aria-selected="true"]:hover { background: var(--ink); color: var(--white); }
+.street-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 150px; gap: 8px clamp(20px, 3vw, 48px); align-items: center; min-height: 104px; margin-top: 22px; }
+.street-title { font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.fleet { position: relative; width: min(100%, 1060px); height: auto; margin: 12px auto 0; overflow: visible; }
+.fleet .srv, .fleet .rise, .fleet .win, .fleet .free, .fleet .cable, .fleet .lot { transition: opacity 0.3s, transform 0.3s, fill 0.3s, stroke 0.3s; }
+.fleet .free { opacity: 0; transform: translateY(12px); }
+.fleet .pulse { opacity: 0; animation: pulse 1.6s linear infinite; }
+@keyframes pulse { to { stroke-dashoffset: 41; } }
+.srv-tokyo .rise { transform: translateY(260px); }
+.srv-tokyo .win { fill: var(--ink); }
+.wire-tokyo, .srv-tokyo .free { visibility: hidden; }
+.is-joined .lot { opacity: 0; }
+.is-joined .srv-tokyo .rise { transform: none; transition: transform 1.3s cubic-bezier(0.2, 0.9, 0.3, 1) 0.15s; }
+.is-joined .srv-tokyo .win { fill: var(--lime); }
+.is-joined[data-scene="add"] .srv-tokyo .win { transition-delay: calc(1.3s + var(--i) * 0.09s); }
+.is-joined .wire-tokyo, .is-joined .srv-tokyo .free { visibility: visible; }
+.is-joined[data-scene="add"] .wire-tokyo .pulse { opacity: 1; }
+[data-scene="room"] .free { opacity: 1; transform: none; }
+[data-scene="room"] .srv-frankfurt .free rect, [data-scene="room"] .srv-frankfurt .free path { fill: var(--lime); }
+[data-scene="room"] .srv:not(.srv-frankfurt) .win, [data-scene="name"] .srv:not(.srv-london) .win { opacity: 0.35; }
+[data-scene="name"] .wire-london .pulse { opacity: 1; animation-direction: reverse; }
+[data-scene="name"] .blog { fill: var(--red); animation: blink 1s steps(2, jump-none) infinite; }
+[data-scene="down"] .srv-london .win { fill: var(--ink); }
+[data-scene="down"] .srv-london .lamp { fill: var(--red); }
+[data-scene="down"] .wire-london .cable { stroke: var(--red); stroke-dasharray: 4 10; }
+.ground { position: relative; background: var(--forest); color: var(--white); padding-block: 28px clamp(56px, 7vw, 96px); }
+.perks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
+.perks li { padding-top: 16px; border-top: 3px solid var(--lime); }
+.perks p { margin-top: 8px; color: var(--mist); }
+.ground .fine { margin-top: 32px; color: var(--mist); }
+
 /* Dashboard sample */
 .dash { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 500px; background: var(--white); border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 3px var(--ink), 12px 12px 0 3px var(--ink); }
 .dash-side { display: flex; flex-direction: column; padding: 26px 16px; background: var(--forest); color: var(--white); }
@@ -361,7 +398,11 @@ button { cursor: pointer; background: none; border: 0; }
   .rows li > :nth-child(2), .rows li > span:nth-child(3) { grid-row: 2; }
   .rows li > span:nth-child(3) { grid-row: 3; }
   .rows li > :last-child { grid-column: 2; grid-row: 1; }
-  .request dl, .steps { grid-template-columns: minmax(0, 1fr); }
+  .street-say { grid-template-columns: minmax(0, 1fr); min-height: 226px; align-content: start; }
+  .street-say .btn { justify-self: start; }
+  .fleet .lbl { font-size: 30px; letter-spacing: -0.04em; }
+  .fleet { width: 108%; margin-left: -4%; }
+  .request dl, .steps, .perks { grid-template-columns: minmax(0, 1fr); }
   .term-tabs button { padding: 0 11px; }
 }
 
