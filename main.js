@@ -317,7 +317,53 @@
     if (checked) renderPass(checked.value);
   }
 
-  // 5. Isolation facts light up the matching part of the drawing.
+  // 5. Several servers: each tab stages the street differently.
+  var SCENES = {
+    add: {
+      title: "Run one command, then compare the code.",
+      text: "The new server shows a check code, and so does your dashboard. If they're the same, it moves in.",
+    },
+    joined: {
+      title: "tokyo has moved in.",
+      text: "It's already in your dashboard, your approvals list and any pass that covers all servers.",
+    },
+    room: {
+      title: "\u201cWhere should the new app go?\u201d",
+      text: "find_room compares free memory, processor and disk, then explains its pick. Here that's frankfurt, with 2.6 GB of memory free.",
+    },
+    name: {
+      title: "\u201cRestart blog on london.\u201d",
+      text: "Say the server's name and the request goes there. Your agent keeps one address and one pass for all of them.",
+    },
+    down: {
+      title: "london can't be reached. The rest carry on.",
+      text: "Its apps may still be running. You see its last known data until it's back, and nothing is moved or repeated behind your back.",
+    },
+  };
+  var fleet = document.querySelector(".fleet");
+  var joinBtn = document.getElementById("street-join");
+
+  function setScene(id, joined) {
+    var scene = SCENES[id === "add" && joined ? "joined" : id];
+    fleet.dataset.scene = id;
+    fleet.classList.toggle("is-joined", joined);
+    document.getElementById("street-title").textContent = scene.title;
+    document.getElementById("street-text").textContent = scene.text;
+    joinBtn.hidden = id !== "add";
+    joinBtn.textContent = joined ? "Start over" : "Codes match";
+  }
+
+  if (fleet) {
+    initTabs(document.querySelector(".street-tabs"), function (tab) {
+      setScene(tab.dataset.scene, fleet.classList.contains("is-joined"));
+    });
+    joinBtn.addEventListener("click", function () {
+      setScene("add", !fleet.classList.contains("is-joined"));
+      announce(document.getElementById("street-title").textContent);
+    });
+  }
+
+  // 6. Isolation facts light up the matching part of the drawing.
   var iso = document.querySelector(".iso");
   var facts = Array.from(document.querySelectorAll("[data-fact]"));
   var pinned = null;
@@ -346,7 +392,7 @@
     });
   });
 
-  // 6. MCP client snippets
+  // 7. MCP client snippets
   var HOST_TOKEN = "{{HOST}}";
   var DEFAULT_HOST = "vps.yourdomain.com";
   var DOMAIN_KEY = "vpsagent-site:dashboard-domain";
@@ -444,7 +490,7 @@
     });
   }
 
-  // 7. Install command
+  // 8. Install command
   var MODES = {
     tunnel: { cmd: INSTALL, note: "It ends by printing an SSH tunnel command and a private setup link." },
     domain: {

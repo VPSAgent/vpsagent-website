@@ -15,7 +15,7 @@
     <meta property="og:title" content="VPSAgent | Give your AI agent a $5 VPS, safely." />
     <meta
       property="og:description"
-      content="Let your existing AI agent deploy and manage isolated Docker apps on an Ubuntu VPS with human approvals and zero root Docker socket access."
+      content="Let your existing AI agent deploy and manage isolated apps on one Ubuntu VPS or many, with your approval and without root access."
     />
     <meta property="og:image" content="https://vpsagent.sgdev.es/share.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -66,6 +66,7 @@
         <nav class="nav-right" aria-label="Primary">
           <div class="nav-links" id="nav-menu">
             <a href="#security">Passes</a>
+            <a href="#servers">Servers</a>
             <a href="#demo">Dashboard</a>
             <a href="#isolation">Isolation</a>
             <a href="#clients">Connect</a>
@@ -89,7 +90,7 @@
               <a href="#install" class="btn btn-dark btn-lg">Install on Ubuntu</a>
               <button type="button" class="btn btn-line btn-lg" id="hero-copy-btn"><span id="hero-copy-label">Copy install command</span></button>
             </div>
-            <p class="fine">Free, self-hosted and open source under AGPL-3.0.</p>
+            <p class="fine">Free and open source. Run one server or many from one dashboard.</p>
           </div>
 
           <div class="scene">
@@ -208,6 +209,50 @@
               </ul>
               <p class="fine" id="verdict-note">Server commands are switched off on a new install, for every pass.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servers" class="servers">
+        <div class="wrap">
+          <div class="head">
+            <h2>One building today. A whole street later.</h2>
+            <p>Outgrown your $5 VPS? Add another one. Every server you add shares the same dashboard, the same approvals list and the same connection to your agent.</p>
+          </div>
+          <div class="street-tabs" role="tablist" aria-label="What you can do with several servers">
+            <button type="button" role="tab" id="st-add" aria-controls="street-panel" aria-selected="true" data-scene="add">Add a server</button>
+            <button type="button" role="tab" id="st-room" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="room">Find room</button>
+            <button type="button" role="tab" id="st-name" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="name">Just name it</button>
+            <button type="button" role="tab" id="st-down" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="down">When one goes down</button>
+          </div>
+          <div id="street-panel" role="tabpanel" aria-labelledby="st-add">
+            <div class="street-say">
+              <p class="street-title" id="street-title">Run one command, then compare the code.</p>
+              <p id="street-text">The new server shows a check code, and so does your dashboard. If they're the same, it moves in.</p>
+              <button type="button" class="btn btn-dark" id="street-join">Codes match</button>
+            </div>
+            <svg class="fleet" data-scene="add" viewBox="0 0 900 390" role="img" aria-label="Server buildings on one street, each connected to the main server by a cable">
+<circle cx="570" cy="190" r="150" fill="#ff8b5e"/><rect x="-420" y="200" width="104" height="130" fill="#f04a2a"/><rect x="-310" y="140" width="104" height="190" fill="#f04a2a"/><rect x="-200" y="220" width="104" height="110" fill="#f04a2a"/><rect x="-90" y="170" width="104" height="160" fill="#f04a2a"/><rect x="30" y="80" width="104" height="250" fill="#f04a2a"/><rect x="160" y="125" width="104" height="205" fill="#f04a2a"/><rect x="300" y="65" width="104" height="265" fill="#f04a2a"/><rect x="420" y="140" width="104" height="190" fill="#f04a2a"/><rect x="540" y="60" width="104" height="270" fill="#f04a2a"/><rect x="660" y="115" width="104" height="215" fill="#f04a2a"/><rect x="790" y="50" width="104" height="280" fill="#f04a2a"/><rect x="910" y="160" width="104" height="170" fill="#f04a2a"/><rect x="1020" y="100" width="104" height="230" fill="#f04a2a"/><rect x="1130" y="190" width="104" height="140" fill="#f04a2a"/><rect x="1240" y="140" width="104" height="190" fill="#f04a2a"/>
+<defs><clipPath id="above"><rect x="-10" y="-60" width="920" height="390"/></clipPath></defs>
+<rect x="-3000" y="330" width="7000" height="900" fill="#10382a"/><rect x="-3000" y="330" width="7000" height="5" fill="#0b2218"/>
+<g class="srv srv-main"><g class="rise"><rect x="24" y="94" width="186" height="236" fill="#10382a"/><rect x="200" y="94" width="10" height="236" fill="#0b2218" opacity=".3"/><rect x="17" y="85" width="200" height="11" rx="2" fill="#0b2218"/><rect x="44" y="116" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:0"/><rect x="94" y="116" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:1"/><rect x="144" y="116" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:2"/><rect x="44" y="162.7" width="36" height="33.7" rx="3" fill="#a9dcff" class="win" style="--i:3"/><rect x="94" y="162.7" width="36" height="33.7" rx="3" fill="#fff7c2" class="win" style="--i:4"/><rect x="144" y="162.7" width="36" height="33.7" rx="3" fill="#a9dcff" class="win" style="--i:5"/><rect x="44" y="209.3" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:6"/><rect x="94" y="209.3" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:7"/><rect x="144" y="209.3" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:8"/><rect x="36" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="112" y="282" fill="#c2f970" class="lbl" text-anchor="middle">main</text><rect x="96" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M54 85v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="60" r="5" fill="#c2f970" class="lamp"/></g>
+<g class="free"><rect x="65" y="36" width="104" height="38" rx="8" fill="#fff"/><path d="M108 73h18l-9 11z" fill="#fff"/><text x="117" y="62" fill="#0b2218" class="lbl" text-anchor="middle">0.4 GB</text></g></g><g class="srv srv-london"><g class="rise"><rect x="246" y="144" width="186" height="186" fill="#1d5440"/><rect x="422" y="144" width="10" height="186" fill="#0b2218" opacity=".3"/><rect x="239" y="135" width="200" height="11" rx="2" fill="#0b2218"/><rect x="266" y="166" width="36" height="32" rx="3" fill="#fff7c2" class="win" style="--i:0"/><rect x="316" y="166" width="36" height="32" rx="3" fill="#a9dcff" class="win" style="--i:1"/><rect x="366" y="166" width="36" height="32" rx="3" fill="#fff7c2" class="win" style="--i:2"/><rect x="266" y="211" width="36" height="32" rx="3" fill="#c2f970" class="win" style="--i:3"/><rect x="316" y="211" width="36" height="32" rx="3" fill="#ffa8d0" class="win blog" style="--i:4"/><rect x="366" y="211" width="36" height="32" rx="3" fill="#c2f970" class="win" style="--i:5"/><rect x="258" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="334" y="282" fill="#c2f970" class="lbl" text-anchor="middle">london</text><rect x="318" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M276 135v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="276" cy="110" r="5" fill="#c2f970" class="lamp"/></g>
+<g class="free"><rect x="287" y="86" width="104" height="38" rx="8" fill="#fff"/><path d="M330 123h18l-9 11z" fill="#fff"/><text x="339" y="112" fill="#0b2218" class="lbl" text-anchor="middle">1.1 GB</text></g></g><g class="srv srv-frankfurt"><g class="rise"><rect x="468" y="118" width="186" height="212" fill="#10382a"/><rect x="644" y="118" width="10" height="212" fill="#0b2218" opacity=".3"/><rect x="461" y="109" width="200" height="11" rx="2" fill="#0b2218"/><rect x="488" y="140" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:0"/><rect x="538" y="140" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:1"/><rect x="588" y="140" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:2"/><rect x="488" y="178.7" width="36" height="25.7" rx="3" fill="#fff7c2" class="win" style="--i:3"/><rect x="538" y="178.7" width="36" height="25.7" rx="3" fill="#a9dcff" class="win" style="--i:4"/><rect x="588" y="178.7" width="36" height="25.7" rx="3" fill="#fff7c2" class="win" style="--i:5"/><rect x="488" y="217.3" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:6"/><rect x="538" y="217.3" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:7"/><rect x="588" y="217.3" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:8"/><rect x="480" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="556" y="282" fill="#c2f970" class="lbl" text-anchor="middle">frankfurt</text><rect x="540" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M498 109v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498" cy="84" r="5" fill="#c2f970" class="lamp"/></g>
+<g class="free"><rect x="509" y="60" width="104" height="38" rx="8" fill="#fff"/><path d="M552 97h18l-9 11z" fill="#fff"/><text x="561" y="86" fill="#0b2218" class="lbl" text-anchor="middle">2.6 GB</text></g></g>
+<g class="lot"><path d="M708 330v-26M858 330v-26M708 310h150" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/><rect x="780" y="238" width="6" height="92" fill="#0b2218"/><rect x="721" y="208" width="124" height="48" rx="5" fill="#fff7c2"/><text x="783" y="239" fill="#0b2218" class="lbl" text-anchor="middle">free lot</text></g>
+<g clip-path="url(#above)"><g class="srv srv-tokyo"><g class="rise"><rect x="690" y="130" width="186" height="200" fill="#1d5440"/><rect x="866" y="130" width="10" height="200" fill="#0b2218" opacity=".3"/><rect x="683" y="121" width="200" height="11" rx="2" fill="#0b2218"/><rect x="710" y="152" width="36" height="39" rx="3" fill="#a9dcff" class="win" style="--i:0"/><rect x="760" y="152" width="36" height="39" rx="3" fill="#fff7c2" class="win" style="--i:1"/><rect x="810" y="152" width="36" height="39" rx="3" fill="#a9dcff" class="win" style="--i:2"/><rect x="710" y="204" width="36" height="39" rx="3" fill="#ffa8d0" class="win" style="--i:3"/><rect x="760" y="204" width="36" height="39" rx="3" fill="#c2f970" class="win" style="--i:4"/><rect x="810" y="204" width="36" height="39" rx="3" fill="#ffa8d0" class="win" style="--i:5"/><rect x="702" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="778" y="282" fill="#c2f970" class="lbl" text-anchor="middle">tokyo</text><rect x="762" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M720 121v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="720" cy="96" r="5" fill="#c2f970" class="lamp"/></g>
+<g class="free"><rect x="731" y="72" width="104" height="38" rx="8" fill="#fff"/><path d="M774 109h18l-9 11z" fill="#fff"/><text x="783" y="98" fill="#0b2218" class="lbl" text-anchor="middle">1.9 GB</text></g></g></g>
+<g class="wire-london"><path d="M334 330v27H112V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M334 330v27H112V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g><g class="wire-frankfurt"><path d="M556 330v36H124V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M556 330v36H124V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g><g class="wire-tokyo"><path d="M778 330v45H136V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M778 330v45H136V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g></svg>
+          </div>
+        </div>
+        <div class="ground">
+          <div class="wrap">
+            <ul class="perks">
+              <li><h3>One approvals list</h3><p>Requests from every server wait in one place. The Approve button names the server it's for.</p></li>
+              <li><h3>One address for your agent</h3><p>Connect once. Each pass covers the main server, the ones you choose, or all of them.</p></li>
+              <li><h3>No management port</h3><p>Added servers connect outward to your main server with signed messages. They don't need a domain of their own.</p></li>
+            </ul>
+            <p class="fine">Sample servers shown. Your main server controls the others, so turn on two-step login there first.</p>
           </div>
         </div>
       </section>
@@ -400,8 +445,8 @@
 
       <section id="star" class="closing">
         <div class="wrap closing-copy">
-          <h2>One building today. A whole street later.</h2>
-          <p>Add more servers with one command each. They share one dashboard, one approvals list and one connection to your agent.</p>
+          <h2>Your agent is ready to move in.</h2>
+          <p>Install VPSAgent on one server, hand out your first pass, and add more servers whenever you need the room.</p>
           <div class="hero-actions">
             <a href="#install" class="btn btn-go btn-lg">Install on Ubuntu</a>
             <a href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>Read the source</a>
