@@ -28,13 +28,13 @@
       content="Self-hosted control plane and Remote MCP Gateway for Ubuntu VPSs. GNU AGPL-3.0 open source."
     />
     <meta name="twitter:image" content="https://vpsagent.sgdev.es/share.jpg" />
-    <meta name="theme-color" content="#c2f970" />
+    <meta name="theme-color" content="#12b8b4" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/geist-latin-5.3.1.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/familjen-grotesk-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/dela-gothic-one-latin.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/archivo-latin-var.woff2" />
     <link rel="stylesheet" href="styles.css" />
-    <script src="main.js" defer></script>
+    <script src="main.js" type="module"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -51,389 +51,220 @@
       }
     </script>
   </head>
-  <body>
+  <body data-demo="pending" data-section="hero">
     <a class="skip-link" href="#top">Skip to content</a>
     <div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
-
-    <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
-      <symbol id="i-mark" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M6 2h20a4 4 0 0 1 4 4v24H21v-4a5 5 0 0 0-10 0v4H2V6a4 4 0 0 1 4-4zM8 9v7h6V9zM18 9v7h6V9z" /></symbol>
+    <svg class="defs" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 32 32"><path d="M4 13 2 3l8 5q6-3 12 0l8-5-2 10q3 5 1 10-3 7-13 7T3 23q-2-5 1-10z" /><path class="mark-eye" d="M7 13.5l7 3.2q-1 4-4 3.6-3-.6-3-6.800zM25 13.500l-7 3.200q1 4 4 3.600 3-.6 3-6.800zM9 24h14l-2 3-2-2-2 2.500-1-2-1 2-2-2.500-2 2z" /></symbol>
       <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" /></symbol>
+      <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="6.500" cy="6.500" r="4.200" /></pattern>
+      <linearGradient id="fadeg" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#000" /><stop offset="1" stop-color="#fff" /></linearGradient>
     </svg>
 
-    <header class="nav" id="site-nav">
-      <div class="wrap nav-inner">
-        <a href="#top" class="brand" aria-label="VPSAgent home"><svg class="mark" aria-hidden="true"><use href="#i-mark" /></svg>VPSAgent</a>
-        <nav class="nav-right" aria-label="Primary">
-          <div class="nav-links" id="nav-menu">
-            <a href="#security">Passes</a>
-            <a href="#servers">Servers</a>
-            <a href="#demo">Dashboard</a>
-            <a href="#isolation">Isolation</a>
-            <a href="#clients">Connect</a>
-            <a href="#install">Install</a>
-          </div>
-          <a class="btn btn-dark nav-star" href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg><span>Star<span class="wide"> on GitHub</span></span></a>
-          <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open section menu">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="when-closed" d="M4 8h16M4 16h16" /><path class="when-open" d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
-        </nav>
+    <div class="sky" id="sky" aria-hidden="true"><div class="sun"></div><div class="stars"></div></div>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <img id="still" src="still.webp" alt="" />
+    <div id="labels" aria-hidden="true">
+      <span class="tag tag-you" data-label="heli">you</span>
+      <span class="tag tag-root" data-label="root">root</span>
+      <span class="tag" data-label="main">main</span>
+      <span class="tag" data-label="london"><b>london</b><i data-tag="london"></i></span>
+      <span class="tag" data-label="frankfurt"><b>frankfurt</b><i data-tag="frankfurt"></i></span>
+      <span class="tag" data-label="tokyo"><b>tokyo</b><i data-tag="tokyo"></i></span>
+    </div>
+    <div id="sfx" aria-hidden="true"></div>
+
+    <header class="bar">
+      <a href="#top" class="brand" aria-label="VPSAgent home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark" /></svg>VPSAgent</a>
+      <div class="bar-right">
+        <button type="button" class="chip" id="sound" aria-pressed="false"><span>Sound</span><span class="wide" id="sound-label">off</span></button>
+        <button type="button" class="chip" id="scenes-open" aria-haspopup="dialog">Scenes</button>
+        <a class="chip chip-hot" href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg><span>Star<span class="wide"> on GitHub</span></span></a>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <h1 id="hero-title">Give your AI agent a $5 VPS, safely.</h1>
-            <p class="lede">VPSAgent runs your server like an apartment building. Every app gets its own locked unit. Your agent gets a visitor pass. You keep the keys.</p>
-            <div class="hero-actions">
-              <a href="#install" class="btn btn-dark btn-lg">Install on Ubuntu</a>
-              <button type="button" class="btn btn-line btn-lg" id="hero-copy-btn"><span id="hero-copy-label">Copy install command</span></button>
-            </div>
-            <p class="fine">Free and open source. Run one server or many from one dashboard.</p>
-          </div>
-
-          <div class="scene">
-            <svg class="tower" viewBox="0 0 900 850" role="img" aria-labelledby="tower-t tower-d">
-<title id="tower-t">A server drawn as an apartment building</title>
-<desc id="tower-d">A robot with a visitor pass waits outside. Inside, the apps billing, docs, worker and uptime each have their own apartment. Two apartments are vacant. Root and the runtime bridge are in the basement.</desc>
-<circle cx="700" cy="190" r="250" fill="#e4ffb0"/>
-<g class="skyline"><rect x="-1500" y="580" width="150" height="120" fill="#b0ec58"/><rect x="-1330" y="510" width="110" height="190" fill="#b0ec58"/><rect x="-1200" y="610" width="170" height="90" fill="#b0ec58"/><rect x="-1010" y="540" width="120" height="160" fill="#b0ec58"/><rect x="-870" y="590" width="150" height="110" fill="#b0ec58"/><rect x="-700" y="490" width="120" height="210" fill="#b0ec58"/><rect x="-560" y="570" width="180" height="130" fill="#b0ec58"/><rect x="-360" y="530" width="120" height="170" fill="#b0ec58"/><rect x="-220" y="600" width="150" height="100" fill="#b0ec58"/><rect x="-50" y="550" width="120" height="150" fill="#b0ec58"/><rect x="90" y="470" width="130" height="230" fill="#b0ec58"/><rect x="850" y="400" width="130" height="300" fill="#b0ec58"/><rect x="1000" y="510" width="150" height="190" fill="#b0ec58"/><rect x="1170" y="450" width="120" height="250" fill="#b0ec58"/><rect x="1310" y="560" width="190" height="140" fill="#b0ec58"/><rect x="1520" y="480" width="130" height="220" fill="#b0ec58"/></g>
-<g class="cloud"><path d="M60 150a34 34 0 0 1 60-22 44 44 0 0 1 82 12 28 28 0 0 1 8 56H62a24 24 0 0 1-2-46z" fill="#eaffc8"/></g>
-<g class="cloud cloud2"><path d="M860 96a26 26 0 0 1 46-16 34 34 0 0 1 62 9 22 22 0 0 1 6 42H862a18 18 0 0 1-2-35z" fill="#f3ffdd"/></g>
-<rect x="-3000" y="700" width="7000" height="900" fill="#10382a"/><rect x="-3000" y="700" width="7000" height="8" fill="#0b2218"/>
-<g transform="translate(885 700) scale(1.05)"><rect x="-5" y="-60" width="10" height="60" fill="#0b2218"/><path d="M0-170c34 0 46 26 42 50 18 14 10 52-20 52h-44c-30 0-38-38-20-52-4-24 8-50 42-50z" fill="#1d5440"/><path d="M10-169c26 4 36 28 32 49 18 14 10 52-20 52H6c22-22 26-66 4-101z" fill="#0b2218" opacity=".14"/></g><g transform="translate(938 700) scale(0.75)"><rect x="-5" y="-60" width="10" height="60" fill="#0b2218"/><path d="M0-170c34 0 46 26 42 50 18 14 10 52-20 52h-44c-30 0-38-38-20-52-4-24 8-50 42-50z" fill="#10382a"/><path d="M10-169c26 4 36 28 32 49 18 14 10 52-20 52H6c22-22 26-66 4-101z" fill="#0b2218" opacity=".14"/></g>
-<rect x="306" y="160" width="548" height="540" fill="#10382a"/><rect x="840" y="160" width="14" height="540" fill="#0b2218"/><rect x="294" y="146" width="572" height="18" rx="3" fill="#0b2218"/>
-<path d="M690 146V52M676 76h28M681 92h18M690 146" fill="none" stroke="#0b2218" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="690" cy="48" r="7" fill="#ff5b3a" class="blink"/>
-<rect x="352" y="132" width="6" height="16" fill="#0b2218"/><rect x="404" y="132" width="6" height="16" fill="#0b2218"/><rect x="344" y="76" width="74" height="58" rx="5" fill="#ff5b3a"/><path d="M400 76h13a5 5 0 0 1 5 5v48a5 5 0 0 1-5 5h-13z" fill="#d8412a"/><path d="M338 78l43-26 43 26z" fill="#0b2218"/>
-<text x="552" y="130" fill="#10382a" class="sign" text-anchor="middle">VPSAgent</text><rect x="452" y="136" width="200" height="5" fill="#0b2218"/><rect x="476" y="138" width="7" height="10" fill="#0b2218"/><rect x="621" y="138" width="7" height="10" fill="#0b2218"/>
-<g><rect x="332" y="170" width="206" height="120" fill="#1a4735"/><rect x="332" y="276" width="206" height="14" fill="#143c2c"/><text x="435" y="238" fill="#c2f970" class="lbl" text-anchor="middle" opacity=".75">vacant</text></g><g class="lit"><rect x="332" y="170" width="206" height="120" fill="#c9b8ff"/><rect x="332" y="276" width="206" height="14" fill="#a590e8"/>
-      <g class="drop d1"><rect x="428" y="190" width="96" height="60" rx="6" fill="#fff"/><rect x="440" y="224" width="12" height="18" rx="2" fill="#ff5b3a"/><rect x="459" y="212" width="12" height="30" rx="2" fill="#10382a"/><rect x="478" y="218" width="12" height="24" rx="2" fill="#ffa8d0"/><rect x="497" y="200" width="12" height="42" rx="2" fill="#9fe04a"/></g>
-      <g class="drop d2"><rect x="420" y="256" width="104" height="8" rx="3" fill="#0b2218"/><rect x="430" y="264" width="7" height="14" fill="#0b2218"/><rect x="508" y="264" width="7" height="14" fill="#0b2218"/></g>
-      <g class="drop d3"><path d="M360 276l-5-24h30l-5 24z" fill="#ff5b3a"/><path d="M370 254c-24-6-20-30-14-34 6 6 12 14 14 24 0-16 6-26 14-32 6 12 2 34-14 42z" fill="#10382a"/></g>
-      <text x="344" y="194" fill="#0b2218" class="lbl">analytics</text></g><rect x="622" y="170" width="206" height="120" fill="#1a4735"/><rect x="622" y="276" width="206" height="14" fill="#143c2c"/><text x="725" y="238" fill="#c2f970" class="lbl" text-anchor="middle" opacity=".75">vacant</text><path d="M644 276l16-70 16 70M649 254h22M654 232h12" fill="none" stroke="#9fe04a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><g><rect x="332" y="300" width="206" height="120" fill="#fff7c2"/><rect x="332" y="406" width="206" height="14" fill="#ecdc86"/><g class="belt"><g><rect x="348" y="358" width="32" height="26" rx="2" fill="#ff5b3a"/><rect x="361" y="358" width="6" height="26" fill="#0b2218" opacity=".25"/></g><g><rect x="398" y="358" width="32" height="26" rx="2" fill="#ffa8d0"/><rect x="411" y="358" width="6" height="26" fill="#0b2218" opacity=".25"/></g><g><rect x="448" y="358" width="32" height="26" rx="2" fill="#a9dcff"/><rect x="461" y="358" width="6" height="26" fill="#0b2218" opacity=".25"/></g></g><rect x="340" y="384" width="150" height="10" rx="5" fill="#0b2218"/><circle cx="354" cy="398" r="8" fill="#0b2218"/><circle cx="354" cy="398" r="3" fill="#fff7c2"/><circle cx="394" cy="398" r="8" fill="#0b2218"/><circle cx="394" cy="398" r="3" fill="#fff7c2"/><circle cx="434" cy="398" r="8" fill="#0b2218"/><circle cx="434" cy="398" r="3" fill="#fff7c2"/><circle cx="474" cy="398" r="8" fill="#0b2218"/><circle cx="474" cy="398" r="3" fill="#fff7c2"/><path d="M538 334h-50v72h50z" fill="#10382a"/><path d="M488 346l-12 8v36l12 8z" fill="#1d5440"/><circle cx="514" cy="368" r="12" fill="#c2f970"/><text x="344" y="324" fill="#0b2218" class="lbl">worker</text></g><g><rect x="622" y="300" width="206" height="120" fill="#fff"/><rect x="622" y="406" width="206" height="14" fill="#d5e4d6"/><rect x="714" y="320" width="100" height="58" rx="6" fill="#0b2218"/><path d="M722 352h16l7-16 11 30 9-20 5 6h34" fill="none" stroke="#c2f970" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="beat"/><rect x="758" y="378" width="12" height="14" fill="#0b2218"/><rect x="638" y="386" width="176" height="8" rx="3" fill="#ff5b3a"/><rect x="648" y="394" width="8" height="22" fill="#ff5b3a"/><rect x="794" y="394" width="8" height="22" fill="#ff5b3a"/><rect x="650" y="364" width="34" height="22" rx="4" fill="#a9dcff"/><circle cx="667" cy="375" r="6" fill="#fff"/><rect x="742" y="378" width="44" height="8" rx="3" fill="#ffa8d0"/><text x="634" y="324" fill="#0b2218" class="lbl">uptime</text></g><g><rect x="332" y="430" width="206" height="120" fill="#ffa8d0"/><rect x="332" y="536" width="206" height="14" fill="#d9699d"/><rect x="470" y="430" width="6" height="120" fill="#10382a"/><rect x="476" y="430" width="62" height="120" fill="#f283b4"/><path d="M488 496v40a19 8 0 0 0 38 0v-40z" fill="#a9dcff"/><ellipse cx="507" cy="496" rx="19" ry="8" fill="#d8f0ff"/><path d="M488 510a19 8 0 0 0 38 0M488 524a19 8 0 0 0 38 0" fill="none" stroke="#0b2218" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/><rect x="350" y="504" width="104" height="8" rx="3" fill="#0b2218"/><rect x="358" y="512" width="7" height="34" fill="#0b2218"/><rect x="440" y="512" width="7" height="34" fill="#0b2218"/><rect x="362" y="474" width="40" height="30" rx="5" fill="#ff5b3a"/><rect x="368" y="480" width="28" height="9" rx="2" fill="#fff7c2"/><rect x="369" y="493" width="6" height="5" rx="1" fill="#fff"/><rect x="379" y="493" width="6" height="5" rx="1" fill="#fff"/><rect x="389" y="493" width="6" height="5" rx="1" fill="#fff"/><path d="M416 504v-40l4-4 4 4 4-4 4 4 4-4 4 4v40z" fill="#fff"/><path d="M421 476h14M421 484h14M421 492h9" fill="none" stroke="#0b2218" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="344" y="454" fill="#0b2218" class="lbl">billing</text></g><g><rect x="622" y="430" width="206" height="120" fill="#a9dcff"/><rect x="622" y="536" width="206" height="14" fill="#7fbfe8"/><rect x="720" y="466" width="8" height="22" rx="1" fill="#ff5b3a"/><rect x="729.5" y="459" width="8" height="29" rx="1" fill="#10382a"/><rect x="739" y="462" width="8" height="26" rx="1" fill="#fff"/><rect x="748.5" y="465" width="8" height="23" rx="1" fill="#c2f970"/><rect x="758" y="458" width="8" height="30" rx="1" fill="#ffa8d0"/><rect x="767.5" y="461" width="8" height="27" rx="1" fill="#0b2218"/><rect x="777" y="464" width="8" height="24" rx="1" fill="#ff5b3a"/><rect x="786.5" y="457" width="8" height="31" rx="1" fill="#10382a"/><rect x="714" y="488" width="104" height="5" rx="2" fill="#0b2218"/><rect x="720" y="504" width="11" height="26" rx="1" fill="#fff"/><rect x="732.5" y="507" width="11" height="23" rx="1" fill="#c2f970"/><rect x="745" y="500" width="11" height="30" rx="1" fill="#ffa8d0"/><rect x="757.5" y="503" width="11" height="27" rx="1" fill="#0b2218"/><rect x="770" y="506" width="11" height="24" rx="1" fill="#ff5b3a"/><rect x="782.5" y="499" width="11" height="31" rx="1" fill="#10382a"/><rect x="795" y="502" width="11" height="28" rx="1" fill="#fff"/><rect x="807.5" y="505" width="11" height="25" rx="1" fill="#c2f970"/><rect x="714" y="530" width="104" height="5" rx="2" fill="#0b2218"/><rect x="642" y="514" width="54" height="24" rx="8" fill="#ff5b3a"/><rect x="636" y="496" width="14" height="42" rx="7" fill="#ff5b3a"/><rect x="688" y="508" width="14" height="30" rx="7" fill="#ff5b3a"/><path d="M706 536v-58" fill="none" stroke="#0b2218" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M696 484l5-16h11l5 16z" fill="#fff7c2"/><text x="634" y="454" fill="#0b2218" class="lbl">docs</text></g><rect x="332" y="560" width="496" height="140" fill="#fff"/><rect x="332" y="686" width="496" height="14" fill="#cfe3d0"/>
-    <rect x="366" y="574" width="152" height="30" rx="4" fill="#10382a"/><text x="442" y="595" fill="#c2f970" class="lbl" text-anchor="middle">front desk</text>
-    <rect x="404" y="642" width="116" height="46" rx="4" fill="#ff5b3a"/><rect x="396" y="634" width="132" height="11" rx="3" fill="#0b2218"/><path d="M432 634a13 13 0 0 1 26 0z" fill="#fff7c2"/><circle cx="445" cy="619" r="3" fill="#fff7c2"/>
-    <rect x="482" y="614" width="28" height="20" rx="3" fill="#0b2218"/>
-    <rect x="638" y="580" width="96" height="72" rx="4" fill="#10382a"/><rect x="645" y="587" width="24" height="26" rx="2" fill="#ffa8d0"/><rect x="651" y="593" width="12" height="3" fill="#0b2218" opacity=".6"/><rect x="674" y="587" width="24" height="26" rx="2" fill="#a9dcff"/><rect x="680" y="593" width="12" height="3" fill="#0b2218" opacity=".6"/><rect x="703" y="587" width="24" height="26" rx="2" fill="#fff7c2"/><rect x="709" y="593" width="12" height="3" fill="#0b2218" opacity=".6"/><rect x="645" y="618" width="24" height="26" rx="2" fill="#c2f970"/><rect x="651" y="624" width="12" height="3" fill="#0b2218" opacity=".6"/><rect x="674" y="618" width="24" height="26" rx="2" fill="#1d5440"/><rect x="680" y="624" width="12" height="3" fill="#0b2218" opacity=".6"/><rect x="703" y="618" width="24" height="26" rx="2" fill="#1d5440"/><rect x="709" y="624" width="12" height="3" fill="#0b2218" opacity=".6"/>
-    <path d="M766 688l-6-30h40l-6 30z" fill="#ffa8d0"/><path d="M780 660c-34-10-30-44-20-52 8 8 17 22 20 36 0-24 8-42 20-50 9 18 4 54-20 66z" fill="#1d5440"/><rect x="548" y="170" width="64" height="530" fill="#0b2218"/><path d="M580 170v530" fill="none" stroke="#1d5440" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="548" y="290" width="64" height="5" fill="#1d5440"/><rect x="548" y="420" width="64" height="5" fill="#1d5440"/><rect x="548" y="550" width="64" height="5" fill="#1d5440"/>
-    <g class="car"><rect x="552" y="592" width="56" height="106" rx="5" fill="#c2f970"/><rect x="558" y="600" width="44" height="92" rx="3" fill="#e8ffc4"/></g>
-<rect x="306" y="560" width="26" height="24" fill="#10382a"/><g class="gate"><rect x="312" y="640" width="88" height="8" rx="4" fill="#ff5b3a"/><rect x="332" y="640" width="14" height="8" fill="#fff"/><rect x="362" y="640" width="14" height="8" fill="#fff"/></g><rect x="306" y="634" width="14" height="66" rx="3" fill="#0b2218"/>
-<rect x="332" y="712" width="496" height="96" rx="6" fill="#082018"/>
-<path d="M350 734h90a12 12 0 0 1 12 12v18a12 12 0 0 0 12 12h60M350 790h60" fill="none" stroke="#9fe04a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M580 700v52" fill="none" stroke="#9fe04a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="526" y="744" width="108" height="48" rx="6" fill="#1d5440"/><circle cx="550" cy="768" r="10" fill="#c2f970"/><circle cx="610" cy="768" r="10" fill="#ffa8d0"/><path d="M550 768l5-6M610 768l-2-8M572 760h16M572 768h16M572 776h16" fill="none" stroke="#0b2218" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="350" y="768" fill="#c2f970" class="lbl">runtime</text>
-<rect x="700" y="722" width="108" height="78" rx="6" fill="#ff5b3a"/><rect x="708" y="730" width="92" height="62" rx="4" fill="#d8412a"/><circle cx="780" cy="761" r="11" fill="#fff7c2"/><path d="M780 761l7-7" fill="none" stroke="#0b2218" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="718" y="767" fill="#fff" class="lbl">root</text>
-<g class="walk"><g class="lift"><g class="bot"><ellipse cx="0" cy="699" rx="32" ry="5" fill="#0b2218" opacity=".25" class="shadow"/>
-    <g class="legs"><rect x="-16" y="678" width="11" height="20" rx="4" fill="#0b2218"/><rect x="5" y="678" width="11" height="20" rx="4" fill="#0b2218"/></g>
-    <path d="M0 606v-14" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="589" r="6" fill="#ff5b3a"/>
-    <rect x="-27" y="634" width="54" height="48" rx="13" fill="#fff"/><path d="M13 634h1a13 13 0 0 1 13 13v22a13 13 0 0 1-13 13h-5c6-10 8-34 4-48z" fill="#cfe0d6"/>
-    <rect x="-23" y="604" width="46" height="34" rx="11" fill="#fff"/><rect x="-17" y="611" width="34" height="19" rx="8" fill="#0b2218"/><g class="eyes"><circle cx="-7" cy="620" r="3.6" fill="#c2f970"/><circle cx="7" cy="620" r="3.6" fill="#c2f970"/></g>
-    <path d="M-13 638l12 16 12-16" fill="none" stroke="#ff5b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="-11" y="652" width="21" height="24" rx="3" fill="#ffa8d0"/><rect x="-7" y="657" width="9" height="8" rx="1" fill="#ff5b3a"/><path d="M-6 670h11" fill="none" stroke="#0b2218" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="-36" y="643" width="11" height="28" rx="5" fill="#0b2218"/><rect x="25" y="643" width="11" height="28" rx="5" fill="#0b2218"/></g></g></g></svg>
-            <aside class="ask" aria-label="Interactive deployment demo">
-              <div data-when="pending">
-                <p class="ask-who"><img src="icons/claude.svg" alt="" width="18" height="18" />Claude Code is at the door</p>
-                <p class="ask-what">Can I deploy <strong>analytics-api</strong>?</p>
-                <div class="ask-row">
-                  <button type="button" class="btn btn-go" data-decide="approved">Approve</button>
-                  <button type="button" class="btn btn-line" data-decide="rejected">Reject</button>
-                </div>
-              </div>
-              <div data-when="approved" hidden>
-                <p class="ask-who">Approved by you</p>
-                <p class="ask-what"><strong>analytics-api</strong> is moving in on the top floor.</p>
-                <button type="button" class="btn btn-line" data-decide="pending">Play again</button>
-              </div>
-              <div data-when="rejected" hidden>
-                <p class="ask-who">Rejected by you</p>
-                <p class="ask-what">Nothing was built and nothing changed.</p>
-                <button type="button" class="btn btn-line" data-decide="pending">Play again</button>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <nav class="compat" aria-label="Set up your AI client">
-        <div class="wrap compat-inner">
-          <span>Works with the agent you already use</span>
-          <a href="#clients" data-setup="claude"><img src="icons/claude.svg" alt="" />Claude Code</a>
-          <a href="#clients" data-setup="codex"><img src="icons/openai.svg" alt="" />Codex</a>
-          <a href="#clients" data-setup="cursor"><img src="icons/cursor.svg" alt="" />Cursor</a>
-          <a href="#clients" data-setup="antigravity"><img src="icons/antigravity.svg" alt="" />Antigravity</a>
-          <a href="#clients" data-setup="opencode"><img src="icons/opencode.svg" alt="" />OpenCode</a>
-          <a href="#clients" data-setup="any"><img src="icons/mcp.svg" alt="" />Any MCP client</a>
-        </div>
+    <dialog id="scenes" aria-label="Scenes">
+      <button type="button" class="chip" id="scenes-close">Close</button>
+      <nav aria-label="Sections">
+        <a href="#top">The monster</a>
+        <a href="#approve">The button</a>
+        <a href="#passes">The fence</a>
+        <a href="#domes">The domes</a>
+        <a href="#servers">The archipelago</a>
+        <a href="#orders">The orders</a>
+        <a href="#connect">The cast</a>
+        <a href="#install">The island</a>
       </nav>
+    </dialog>
 
-      <section id="security" class="band band-white">
-        <div class="wrap">
-          <div class="head">
-            <h2>Hand out a pass, not your root password.</h2>
-            <p>Five kinds of visitor pass decide what an agent may do alone, what waits for your click, and what never happens. Pick one and see.</p>
-          </div>
-          <div class="passes" data-scope="ask" id="passes">
-            <fieldset class="scopes">
-              <legend class="sr-only">Choose a visitor pass</legend>
-              <label><input type="radio" name="scope" value="read" /><span><b>Read only</b>Looks, never touches</span></label>
-              <label><input type="radio" name="scope" value="ask" checked /><span><b>Ask first</b>The safest way to start</span></label>
-              <label><input type="radio" name="scope" value="free" /><span><b>Deploy freely</b>Ships alone, asks before deleting</span></label>
-              <label><input type="radio" name="scope" value="trusted" /><span><b>Trusted</b>Full run of its apps</span></label>
-              <label><input type="radio" name="scope" value="admin" /><span><b>Full admin</b>Off until you enable it over SSH</span></label>
-            </fieldset>
-
-            <div class="badge-wrap" aria-hidden="true">
-              <div class="strap"></div>
-              <div class="badge">
-                <div class="badge-top"><svg class="mark"><use href="#i-mark" /></svg><i></i></div>
-                <p class="badge-kind">Visitor</p>
-                <p class="badge-name" id="badge-name">Ask first</p>
-                <dl>
-                  <div><dt>Holder</dt><dd>Claude Code</dd></div>
-                  <div><dt>Scope</dt><dd><code id="badge-scope">approval-required</code></dd></div>
-                  <div><dt>Key</dt><dd><code>vpsmcp_8a9f…</code></dd></div>
-                </dl>
-              </div>
-            </div>
-
-            <div class="verdicts">
-              <ul id="verdicts">
-                <li data-act="read"><span>Read the logs <code>get_app_logs</code></span><b data-v="run">Runs</b></li>
-                <li data-act="deploy"><span>Deploy an app <code>deploy_app</code></span><b data-v="wait">Waits for you</b></li>
-                <li data-act="deploy"><span>Change a secret <code>update_app_env</code></span><b data-v="wait">Waits for you</b></li>
-                <li data-act="deploy"><span>Roll back a release <code>rollback_app</code></span><b data-v="wait">Waits for you</b></li>
-                <li data-act="task"><span>Schedule a nightly job <code>save_app_task</code></span><b data-v="wait">Waits for you</b></li>
-                <li data-act="delete"><span>Delete an app <code>delete_app</code></span><b data-v="wait">Waits for you</b></li>
-                <li data-act="host"><span>Run a command on the server <code>run_host_command</code></span><b data-v="block">Blocked</b></li>
-              </ul>
-              <p class="fine" id="verdict-note">Server commands are switched off on a new install, for every pass.</p>
-            </div>
+    <main id="top">
+      <section class="hero" data-shot="hero" aria-labelledby="hero-title">
+        <div class="hero-title">
+          <h1 id="hero-title"><span class="strap">Your AI agent is a monster.</span><span class="sr-only"> Give it an island.</span></h1>
+          <svg class="letter letter-island" viewBox="-40 -80 1070 640" aria-hidden="true">
+            <defs><path id="t-island" d="M96 87L182 75L177 128L172 182L167 235L132 240L134 172Q124 210 107 230Q90 250 68 254Q47 257 33 242Q19 227 13 196Q7 165 11 121Q17 52 42 8Q67 -36 113 -43Q139 -47 157 -33Q175 -20 186 13Q176 23 148 53L142 59Q136 45 126 39Q116 33 104 35Q85 38 74 59Q63 80 60 109Q57 140 66 157Q74 175 95 172Q104 170 113 164Q122 158 129 144L90 150L96 87ZM315 17Q291 17 280 17L274 83L268 149Q280 148 304 143L297 219L238 226L180 234L187 157Q210 156 222 155L228 89L233 22Q221 24 198 30L205 -48L263 -54L322 -60L315 17ZM506 -65L487 -8Q463 68 448 114Q434 161 421 209L361 213Q357 167 351 121Q345 75 335 4Q334 -8 326 -60L382 -64Q385 -27 392 30Q398 81 401 118Q407 91 416 61Q425 31 426 25Q443 -33 452 -65L506 -65ZM542 137Q618 137 653 135Q650 150 648 165Q647 180 644 204L592 203L540 204L488 205Q496 133 502 70Q508 8 513 -64L565 -62L617 -58L669 -52L663 12L609 7L554 4L551 39Q560 40 579 41Q611 43 646 43L640 104Q606 100 574 99Q555 98 545 99L542 137ZM831 41Q807 35 796 33L790 89L784 145Q795 146 819 147L813 211L754 207L695 205L702 137Q725 140 737 142L743 84L749 26Q737 25 714 24L721 -44L779 -34L838 -23L831 41ZM1016 79Q985 71 955 65L950 104L946 143L941 181L937 220L886 216L891 176L895 136L900 96L904 56Q874 50 843 47L850 -20L908 -8L966 5L1023 19L1016 79ZM72 494Q70 478 68 454L23 461L12 503L-24 508L-9 454L5 401L20 347L35 293L87 285L92 336L98 387L103 437L108 488L72 494ZM64 410Q61 381 58 351L56 333Q49 360 35 414L64 410ZM252 263Q246 311 241 367Q236 422 233 470L182 478L175 427L168 376L162 326L158 378L154 430L150 482L113 487Q120 431 124 383Q128 335 132 279L184 272L191 324L198 376L205 428L209 374L213 321L217 267L252 263ZM364 306Q347 306 339 307L330 404Q339 403 356 399L350 455L268 466L273 409Q289 409 298 408L306 311Q298 312 281 315L286 259L369 250L364 306ZM381 373Q390 383 403 388Q415 394 427 392Q439 391 444 387Q449 382 450 378Q451 361 425 363Q396 366 384 355Q372 345 374 318Q378 280 395 260Q413 241 438 239Q453 239 468 245Q483 251 494 263Q488 282 481 308Q480 314 479 317Q473 306 459 299Q445 293 434 293Q420 295 415 298Q410 302 410 309Q409 316 415 319Q421 323 433 322Q464 319 476 332Q489 344 486 371Q482 410 466 428Q450 447 421 450Q405 452 389 447Q373 442 361 430Q368 415 372 402Q376 390 381 373ZM528 382Q570 378 597 375Q594 388 592 401Q590 413 589 431L539 435L488 440Q494 387 499 341Q503 294 507 241L542 240L535 311L528 382ZM690 423Q689 409 687 387L641 390L630 427L595 430L609 382L624 334L638 286L653 239L705 239L711 285L716 331L722 376L727 420L690 423ZM682 348Q680 321 677 295L675 278Q668 301 653 349L682 348ZM870 246Q865 285 860 329Q855 374 851 413L800 416L794 373L787 330L780 286L776 330L772 374L769 418L732 420Q738 372 742 330Q747 289 751 241L803 243L810 288L816 332L823 376L827 332L831 288L835 244L870 246ZM986 329Q983 352 973 370Q964 388 949 398Q933 409 913 410Q900 410 887 411Q874 412 860 412Q866 367 871 328Q875 289 879 246Q896 245 925 247Q952 248 966 259Q980 270 984 287Q989 304 986 329ZM922 366Q935 365 940 356Q946 346 948 329Q950 312 947 302Q943 292 930 291Q917 291 910 292L901 366L922 366Z" /></defs>
+            <g class="l-back"><use href="#t-island" x="-22.4" y="33.6"/><use href="#t-island" x="-20.8" y="31.2"/><use href="#t-island" x="-19.2" y="28.8"/><use href="#t-island" x="-17.6" y="26.4"/><use href="#t-island" x="-16" y="24"/><use href="#t-island" x="-14.4" y="21.6"/><use href="#t-island" x="-12.8" y="19.2"/><use href="#t-island" x="-11.2" y="16.8"/><use href="#t-island" x="-9.6" y="14.4"/><use href="#t-island" x="-8" y="12"/><use href="#t-island" x="-6.4" y="9.6"/><use href="#t-island" x="-4.8" y="7.2"/><use href="#t-island" x="-3.2" y="4.8"/><use href="#t-island" x="-1.6" y="2.4"/></g><use class="l-line" href="#t-island" /><use class="l-face" href="#t-island" /><use class="l-dots" href="#t-island" />
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <p>VPSAgent turns a $5 server into a private island for Claude Code, Codex, Cursor or any MCP agent. It builds and runs your apps there, and you choose what waits for your OK.</p>
+          <div class="row">
+            <a href="#install" class="btn btn-hot">Install on Ubuntu</a>
+            <button type="button" class="btn btn-paper" id="hero-copy"><span>Copy command</span></button>
           </div>
         </div>
+        <button type="button" class="fire" id="fire">Hold to breathe plasma</button>
       </section>
 
-      <section id="servers" class="servers">
-        <div class="wrap">
-          <div class="head">
-            <h2>One building today. A whole street later.</h2>
-            <p>Outgrown your $5 VPS? Add another one. Every server you add shares the same dashboard, the same approvals list and the same connection to your agent.</p>
-          </div>
-          <div class="street-tabs" role="tablist" aria-label="What you can do with several servers">
-            <button type="button" role="tab" id="st-add" aria-controls="street-panel" aria-selected="true" data-scene="add">Add a server</button>
-            <button type="button" role="tab" id="st-room" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="room">Find room</button>
-            <button type="button" role="tab" id="st-name" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="name">Just name it</button>
-            <button type="button" role="tab" id="st-down" aria-controls="street-panel" aria-selected="false" tabindex="-1" data-scene="down">When one goes down</button>
-          </div>
-          <div id="street-panel" role="tabpanel" aria-labelledby="st-add">
-            <div class="street-say">
-              <p class="street-title" id="street-title">Run one command, then compare the code.</p>
-              <p id="street-text">The new server shows a check code, and so does your dashboard. If they're the same, it moves in.</p>
-              <button type="button" class="btn btn-dark" id="street-join">Codes match</button>
+      <section id="approve" class="scene right" data-shot="button" aria-labelledby="h-approve">
+        <div class="panel">
+          <h2 id="h-approve">Nothing lands until you hit the button.</h2>
+          <p>Give your agent an Ask first pass and every change waits for you. You see exactly what it wants to build before anything moves.</p>
+          <div class="console">
+            <div class="request">
+              <p class="req-who" data-when="pending"><img src="icons/claude.svg" alt="" width="18" height="18" /><span><b data-client-name>Claude Code</b> wants to deploy</span></p>
+              <p class="req-who" data-when="approved" hidden>Approved by you</p>
+              <p class="req-who" data-when="rejected" hidden>Rejected by you</p>
+              <p class="req-name">analytics-api</p>
+              <dl>
+                <div><dt>Source</dt><dd>acme/analytics-api, main</dd></div>
+                <div><dt>Address</dt><dd>analytics.yourdomain.com</dd></div>
+                <div><dt>Database</dt><dd>Private Postgres 16</dd></div>
+                <div><dt>Limits</dt><dd>0.5 CPU, 512 MB</dd></div>
+              </dl>
             </div>
-            <svg class="fleet" data-scene="add" viewBox="0 0 900 390" role="img" aria-label="Server buildings on one street, each connected to the main server by a cable">
-<circle cx="570" cy="190" r="150" fill="#ff8b5e"/><rect x="-420" y="200" width="104" height="130" fill="#f04a2a"/><rect x="-310" y="140" width="104" height="190" fill="#f04a2a"/><rect x="-200" y="220" width="104" height="110" fill="#f04a2a"/><rect x="-90" y="170" width="104" height="160" fill="#f04a2a"/><rect x="30" y="80" width="104" height="250" fill="#f04a2a"/><rect x="160" y="125" width="104" height="205" fill="#f04a2a"/><rect x="300" y="65" width="104" height="265" fill="#f04a2a"/><rect x="420" y="140" width="104" height="190" fill="#f04a2a"/><rect x="540" y="60" width="104" height="270" fill="#f04a2a"/><rect x="660" y="115" width="104" height="215" fill="#f04a2a"/><rect x="790" y="50" width="104" height="280" fill="#f04a2a"/><rect x="910" y="160" width="104" height="170" fill="#f04a2a"/><rect x="1020" y="100" width="104" height="230" fill="#f04a2a"/><rect x="1130" y="190" width="104" height="140" fill="#f04a2a"/><rect x="1240" y="140" width="104" height="190" fill="#f04a2a"/>
-<defs><clipPath id="above"><rect x="-10" y="-60" width="920" height="390"/></clipPath></defs>
-<rect x="-3000" y="330" width="7000" height="900" fill="#10382a"/><rect x="-3000" y="330" width="7000" height="5" fill="#0b2218"/>
-<g class="srv srv-main"><g class="rise"><rect x="24" y="94" width="186" height="236" fill="#10382a"/><rect x="200" y="94" width="10" height="236" fill="#0b2218" opacity=".3"/><rect x="17" y="85" width="200" height="11" rx="2" fill="#0b2218"/><rect x="44" y="116" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:0"/><rect x="94" y="116" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:1"/><rect x="144" y="116" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:2"/><rect x="44" y="162.7" width="36" height="33.7" rx="3" fill="#a9dcff" class="win" style="--i:3"/><rect x="94" y="162.7" width="36" height="33.7" rx="3" fill="#fff7c2" class="win" style="--i:4"/><rect x="144" y="162.7" width="36" height="33.7" rx="3" fill="#a9dcff" class="win" style="--i:5"/><rect x="44" y="209.3" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:6"/><rect x="94" y="209.3" width="36" height="33.7" rx="3" fill="#c2f970" class="win" style="--i:7"/><rect x="144" y="209.3" width="36" height="33.7" rx="3" fill="#ffa8d0" class="win" style="--i:8"/><rect x="36" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="112" y="282" fill="#c2f970" class="lbl" text-anchor="middle">main</text><rect x="96" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M54 85v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="60" r="5" fill="#c2f970" class="lamp"/></g>
-<g class="free"><rect x="65" y="36" width="104" height="38" rx="8" fill="#fff"/><path d="M108 73h18l-9 11z" fill="#fff"/><text x="117" y="62" fill="#0b2218" class="lbl" text-anchor="middle">0.4 GB</text></g></g><g class="srv srv-london"><g class="rise"><rect x="246" y="144" width="186" height="186" fill="#1d5440"/><rect x="422" y="144" width="10" height="186" fill="#0b2218" opacity=".3"/><rect x="239" y="135" width="200" height="11" rx="2" fill="#0b2218"/><rect x="266" y="166" width="36" height="32" rx="3" fill="#fff7c2" class="win" style="--i:0"/><rect x="316" y="166" width="36" height="32" rx="3" fill="#a9dcff" class="win" style="--i:1"/><rect x="366" y="166" width="36" height="32" rx="3" fill="#fff7c2" class="win" style="--i:2"/><rect x="266" y="211" width="36" height="32" rx="3" fill="#c2f970" class="win" style="--i:3"/><rect x="316" y="211" width="36" height="32" rx="3" fill="#ffa8d0" class="win blog" style="--i:4"/><rect x="366" y="211" width="36" height="32" rx="3" fill="#c2f970" class="win" style="--i:5"/><rect x="258" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="334" y="282" fill="#c2f970" class="lbl" text-anchor="middle">london</text><rect x="318" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M276 135v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="276" cy="110" r="5" fill="#c2f970" class="lamp"/></g>
-<g class="free"><rect x="287" y="86" width="104" height="38" rx="8" fill="#fff"/><path d="M330 123h18l-9 11z" fill="#fff"/><text x="339" y="112" fill="#0b2218" class="lbl" text-anchor="middle">1.1 GB</text></g></g><g class="srv srv-frankfurt"><g class="rise"><rect x="468" y="118" width="186" height="212" fill="#10382a"/><rect x="644" y="118" width="10" height="212" fill="#0b2218" opacity=".3"/><rect x="461" y="109" width="200" height="11" rx="2" fill="#0b2218"/><rect x="488" y="140" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:0"/><rect x="538" y="140" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:1"/><rect x="588" y="140" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:2"/><rect x="488" y="178.7" width="36" height="25.7" rx="3" fill="#fff7c2" class="win" style="--i:3"/><rect x="538" y="178.7" width="36" height="25.7" rx="3" fill="#a9dcff" class="win" style="--i:4"/><rect x="588" y="178.7" width="36" height="25.7" rx="3" fill="#fff7c2" class="win" style="--i:5"/><rect x="488" y="217.3" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:6"/><rect x="538" y="217.3" width="36" height="25.7" rx="3" fill="#ffa8d0" class="win" style="--i:7"/><rect x="588" y="217.3" width="36" height="25.7" rx="3" fill="#c2f970" class="win" style="--i:8"/><rect x="480" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="556" y="282" fill="#c2f970" class="lbl" text-anchor="middle">frankfurt</text><rect x="540" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M498 109v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="498" cy="84" r="5" fill="#c2f970" class="lamp"/></g>
-<g class="free"><rect x="509" y="60" width="104" height="38" rx="8" fill="#fff"/><path d="M552 97h18l-9 11z" fill="#fff"/><text x="561" y="86" fill="#0b2218" class="lbl" text-anchor="middle">2.6 GB</text></g></g>
-<g class="lot"><path d="M708 330v-26M858 330v-26M708 310h150" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 8"/><rect x="780" y="238" width="6" height="92" fill="#0b2218"/><rect x="721" y="208" width="124" height="48" rx="5" fill="#fff7c2"/><text x="783" y="239" fill="#0b2218" class="lbl" text-anchor="middle">free lot</text></g>
-<g clip-path="url(#above)"><g class="srv srv-tokyo"><g class="rise"><rect x="690" y="130" width="186" height="200" fill="#1d5440"/><rect x="866" y="130" width="10" height="200" fill="#0b2218" opacity=".3"/><rect x="683" y="121" width="200" height="11" rx="2" fill="#0b2218"/><rect x="710" y="152" width="36" height="39" rx="3" fill="#a9dcff" class="win" style="--i:0"/><rect x="760" y="152" width="36" height="39" rx="3" fill="#fff7c2" class="win" style="--i:1"/><rect x="810" y="152" width="36" height="39" rx="3" fill="#a9dcff" class="win" style="--i:2"/><rect x="710" y="204" width="36" height="39" rx="3" fill="#ffa8d0" class="win" style="--i:3"/><rect x="760" y="204" width="36" height="39" rx="3" fill="#c2f970" class="win" style="--i:4"/><rect x="810" y="204" width="36" height="39" rx="3" fill="#ffa8d0" class="win" style="--i:5"/><rect x="702" y="260" width="152" height="30" rx="4" fill="#0b2218"/><text x="778" y="282" fill="#c2f970" class="lbl" text-anchor="middle">tokyo</text><rect x="762" y="297" width="32" height="33" rx="3" fill="#ff5b3a"/><path d="M720 121v-22" fill="none" stroke="#0b2218" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="720" cy="96" r="5" fill="#c2f970" class="lamp"/></g>
-<g class="free"><rect x="731" y="72" width="104" height="38" rx="8" fill="#fff"/><path d="M774 109h18l-9 11z" fill="#fff"/><text x="783" y="98" fill="#0b2218" class="lbl" text-anchor="middle">1.9 GB</text></g></g></g>
-<g class="wire-london"><path d="M334 330v27H112V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M334 330v27H112V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g><g class="wire-frankfurt"><path d="M556 330v36H124V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M556 330v36H124V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g><g class="wire-tokyo"><path d="M778 330v45H136V330" fill="none" stroke="#c2f970" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cable"/><path d="M778 330v45H136V330" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" class="pulse" stroke-dasharray="1 40"/></g></svg>
-          </div>
-        </div>
-        <div class="ground">
-          <div class="wrap">
-            <ul class="perks">
-              <li><h3>One approvals list</h3><p>Requests from every server wait in one place. The Approve button names the server it's for.</p></li>
-              <li><h3>One address for your agent</h3><p>Connect once. Each pass covers the main server, the ones you choose, or all of them.</p></li>
-              <li><h3>No management port</h3><p>Added servers connect outward to your main server with signed messages. They don't need a domain of their own.</p></li>
-            </ul>
-            <p class="fine">Sample servers shown. Your main server controls the others, so turn on two-step login there first.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="demo" class="band band-sky">
-        <div class="wrap">
-          <div class="head">
-            <h2>You sit at the front desk.</h2>
-            <p>Requests, apps, passes and a full activity log live in one dashboard on your own server. This is a sample you can click through. It shares its request with the building above.</p>
-          </div>
-
-          <div class="dash">
-            <div class="dash-side">
-              <p class="brand brand-sm"><svg class="mark" aria-hidden="true"><use href="#i-mark" /></svg>VPSAgent</p>
-              <div class="dash-tabs" role="tablist" aria-label="Sample dashboard" aria-orientation="vertical">
-                <button type="button" role="tab" id="dash-tab-home" aria-controls="dash-home" aria-selected="true">Home</button>
-                <button type="button" role="tab" id="dash-tab-apps" aria-controls="dash-apps" aria-selected="false" tabindex="-1">Apps</button>
-                <button type="button" role="tab" id="dash-tab-approvals" aria-controls="dash-approvals" aria-selected="false" tabindex="-1">Approvals <span class="count" data-when="pending">1</span></button>
-                <button type="button" role="tab" id="dash-tab-keys" aria-controls="dash-keys" aria-selected="false" tabindex="-1">Access keys</button>
-              </div>
-              <p class="dash-host">ubuntu-lon-01<br />Ubuntu 24.04 LTS</p>
-            </div>
-
-            <div class="dash-main">
-              <div id="dash-home" role="tabpanel" aria-labelledby="dash-tab-home" tabindex="0">
-                <h3>Everything is running</h3>
-                <div class="meters">
-                  <div><span>Processor</span><strong>18%</strong><i><u style="width: 18%"></u></i><small>of 2 vCPU</small></div>
-                  <div><span>Memory</span><strong>40%</strong><i><u style="width: 40%"></u></i><small>1.6 of 4 GB</small></div>
-                  <div><span>Disk</span><strong>28%</strong><i><u style="width: 28%"></u></i><small>11.2 of 40 GB</small></div>
-                </div>
-                <div class="notice" data-when="pending">
-                  <p><strong>Claude Code</strong> wants to deploy <strong>analytics-api</strong>.</p>
-                  <button type="button" class="btn btn-dark" data-open-tab="dash-tab-approvals">Review</button>
-                </div>
-                <div class="notice is-ok" data-when="approved" hidden><p><strong>analytics-api</strong> is live at analytics.yourdomain.com.</p></div>
-                <div class="notice is-no" data-when="rejected" hidden><p>You rejected <strong>analytics-api</strong>. Nothing changed.</p></div>
-              </div>
-
-              <div id="dash-apps" role="tabpanel" aria-labelledby="dash-tab-apps" tabindex="0" hidden>
-                <h3><span data-app-count>4</span> apps, each in its own container</h3>
-                <ul class="rows">
-                  <li data-when="approved" hidden><b>analytics-api</b><span>analytics.yourdomain.com</span><span>Postgres 16</span><em>Running</em></li>
-                  <li><b>billing</b><span>billing.yourdomain.com</span><span>Postgres 16</span><em>Running</em></li>
-                  <li><b>docs</b><span>docs.yourdomain.com</span><span>No database</span><em>Running</em></li>
-                  <li><b>worker</b><span>Private</span><span>Redis 7</span><em>Running</em></li>
-                  <li><b>uptime</b><span>Private</span><span>No database</span><em>Running</em></li>
-                </ul>
-              </div>
-
-              <div id="dash-approvals" role="tabpanel" aria-labelledby="dash-tab-approvals" tabindex="0" hidden>
-                <h3 data-when="pending">One request is waiting</h3>
-                <h3 data-when="approved rejected" hidden>Nothing is waiting</h3>
-                <div class="request" data-when="pending">
-                  <p><strong>Deploy analytics-api</strong><br />Claude Code, Ask first pass</p>
-                  <dl>
-                    <div><dt>Source</dt><dd>acme/analytics-api, branch main</dd></div>
-                    <div><dt>Address</dt><dd>analytics.yourdomain.com</dd></div>
-                    <div><dt>Database</dt><dd>Private Postgres 16</dd></div>
-                    <div><dt>Limits</dt><dd>0.5 CPU, 512 MB memory</dd></div>
-                  </dl>
-                  <div class="ask-row">
-                    <button type="button" class="btn btn-go" data-decide="approved">Approve</button>
-                    <button type="button" class="btn btn-line" data-decide="rejected">Reject</button>
-                  </div>
-                </div>
-                <ul class="rows rows-log">
-                  <li data-when="approved" hidden><b>deploy_app</b><span>analytics-api, approved by you</span><em>Done</em></li>
-                  <li data-when="rejected" hidden><b>deploy_app</b><span>analytics-api, rejected by you</span><em class="no">Rejected</em></li>
-                  <li><b>rollback_app</b><span>docs, approved by you</span><em>Done</em></li>
-                  <li><b>update_app_env</b><span>billing, STRIPE_KEY hidden</span><em>Done</em></li>
-                  <li><b>run_host_command</b><span>Server commands are off</span><em class="no">Blocked</em></li>
-                </ul>
-                <button type="button" class="btn btn-line" data-when="approved rejected" data-decide="pending" hidden>Reset the sample</button>
-              </div>
-
-              <div id="dash-keys" role="tabpanel" aria-labelledby="dash-tab-keys" tabindex="0" hidden>
-                <h3>Three visitor passes</h3>
-                <ul class="rows rows-log">
-                  <li><b>Laptop Claude Code</b><span>Ask first, all apps</span><code>vpsmcp_8a9f…</code></li>
-                  <li><b>Cursor staging</b><span>Deploy freely, docs only</span><code>vpsmcp_3c1b…</code></li>
-                  <li><b>Monitoring bot</b><span>Read only, all apps</span><code>vpsmcp_7d04…</code></li>
-                </ul>
-                <p class="fine">Keys are stored as hashes and shown once. Any pass can be locked to certain apps, or expire after an hour, a day or a week.</p>
-              </div>
+            <div class="press">
+              <button type="button" class="big" data-decide="approved" data-when="pending"><span>Approve</span></button>
+              <button type="button" class="btn btn-line" data-decide="rejected" data-when="pending">Reject</button>
+              <p class="verdict" data-when="approved" hidden>It’s live, under its own dome.</p>
+              <p class="verdict" data-when="rejected" hidden>Into the sea. Nothing was built.</p>
+              <button type="button" class="btn btn-line" data-decide="pending" data-when="approved rejected" hidden>Do it again</button>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="isolation" class="band band-forest">
-        <div class="wrap iso-grid">
-          <div class="iso-copy">
-            <h2>Good walls make good neighbours.</h2>
-            <p>Whatever your agent deploys ends up in a locked apartment like this one. If one app misbehaves, the others don't hear about it.</p>
-            <div class="facts" id="facts">
-              <button type="button" aria-pressed="false" data-fact="caps"><b>A lock with no master key</b><span>All Linux root capabilities are dropped, privileges can't be raised, and the Docker socket is never mounted.</span></button>
-              <button type="button" aria-pressed="false" data-fact="network"><b>Its own network</b><span>Apps can't reach another app's internal network or its database.</span></button>
-              <button type="button" aria-pressed="false" data-fact="limits"><b>A meter on the wall</b><span>CPU and memory are capped, at 0.5 CPU and 512 MB unless you change it.</span></button>
-              <button type="button" aria-pressed="false" data-fact="database"><b>A private back room</b><span>Postgres 16 or Redis 7 sits beside the app with a random password and no public port.</span></button>
-              <button type="button" aria-pressed="false" data-fact="secrets"><b>A safe for secrets</b><span>Values are encrypted with AES-256-GCM and scrubbed from logs and from every answer to your agent.</span></button>
-              <button type="button" aria-pressed="false" data-fact="https"><b>A proper address</b><span>Point a domain at the app and Caddy gets and renews the HTTPS certificate.</span></button>
-            </div>
-          </div>
-          <div class="iso-art"><svg class="iso" viewBox="0 0 800 640" role="img" aria-label="Cutaway of one app container drawn as a locked apartment">
-<g class="part" data-part="network"><polygon points="400,203.6 767.9,416 400,628.4 32.1,416" fill="none" stroke="#ffa8d0" stroke-width="4" stroke-dasharray="12 10"/></g>
-<polygon points="88.2,434 400,614 400,596 88.2,416" fill="#d9699d"/><polygon points="711.8,434 400,614 400,596 711.8,416" fill="#b84f80"/><polygon points="400,236 711.8,416 400,596 88.2,416" fill="#ffd1e6"/>
-<polygon points="400,236 88.2,416 88.2,243.2 400,63.2" fill="#a9dcff"/><polygon points="400,236 711.8,416 711.8,243.2 400,63.2" fill="#d8f0ff"/>
-<polygon points="400,52.4 721.1,237.8 711.8,243.2 400,63.2 88.2,243.2 78.9,237.8" fill="#fff"/>
-<g class="part" data-part="https"><polygon points="506,192.8 605.8,250.4 605.8,207.2 506,149.6" fill="#10382a"/><polygon points="512.2,180.2 521.6,185.6 521.6,174.8 512.2,169.4" fill="#c2f970"/><polygon points="530.9,189.9 596.4,227.7 596.4,219.1 530.9,181.3" fill="#c2f970"/></g>
-<g class="part" data-part="limits"><polygon points="297.1,241.4 216.1,288.2 216.1,198.2 297.1,151.4" fill="#10382a"/><polygon points="287.8,189.2 225.4,225.2 225.4,207.2 287.8,171.2" fill="#1d5440"/><polygon points="256.6,207.2 225.4,225.2 225.4,207.2 256.6,189.2" fill="#c2f970"/><polygon points="287.8,228.8 225.4,264.8 225.4,246.8 287.8,210.8" fill="#1d5440"/><polygon points="269.1,239.6 225.4,264.8 225.4,246.8 269.1,221.6" fill="#ffa8d0"/></g>
-<g class="part" data-part="caps"><polygon points="181.8,362 113.2,401.6 113.2,268.4 181.8,228.8" fill="#ff5b3a"/><polygon points="174,357.5 121,388.1 121,272.9 174,242.3" fill="#d8412a"/><path d="M150.9 307.4v-9a9 9 0 0 1 18 0v9" fill="none" stroke="#0b2218" stroke-width="5"/><rect x="145.9" y="305.4" width="28" height="23" rx="4" fill="#fff7c2"/><circle cx="159.9" cy="316.4" r="4" fill="#0b2218"/></g>
-<g class="part" data-part="secrets"><polygon points="334.5,291.8 403.1,331.4 403.1,245 334.5,205.4" fill="#1d5440"/><polygon points="465.5,295.4 403.1,331.4 403.1,245 465.5,209" fill="#10382a"/><polygon points="396.9,169.4 465.5,209 403.1,245 334.5,205.4" fill="#2b6e55"/><circle cx="368.8" cy="266.6" r="15" fill="#c2f970"/><path d="M368.8 257.6v18M359.8 266.6h18" fill="none" stroke="#0b2218" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g class="part" data-part="database"><polygon points="471.7,417.8 587.1,484.4 587.1,477.9 471.7,411.3" fill="#9fe04a"/><polygon points="705.5,416 587.1,484.4 587.1,477.9 705.5,409.5" fill="#86c638"/><polygon points="590.2,342.9 705.5,409.5 587.1,477.9 471.7,411.3" fill="#c2f970"/><path d="M549.0999999999999 390.8v-61.199999999999996h63.4v61.199999999999996a31.7 18.3 0 0 1 -63.4 0z" fill="#a9dcff"/><ellipse cx="580.8" cy="329.6" rx="31.7" ry="18.3" fill="#fff"/><path d="M549.0999999999999 370.6a31.7 18.3 0 0 0 63.4 0" fill="none" stroke="#0b2218" stroke-width="2.5" opacity=".4"/><path d="M549.0999999999999 350.4a31.7 18.3 0 0 0 63.4 0" fill="none" stroke="#0b2218" stroke-width="2.5" opacity=".4"/><path d="M558.5 443v-46.800000000000004h63.4v46.800000000000004a31.7 18.3 0 0 1 -63.4 0z" fill="#ff5b3a"/><ellipse cx="590.2" cy="396.2" rx="31.7" ry="18.3" fill="#ff8b70"/><path d="M558.5 427.6a31.7 18.3 0 0 0 63.4 0" fill="none" stroke="#0b2218" stroke-width="2.5" opacity=".4"/><path d="M558.5 412.1a31.7 18.3 0 0 0 63.4 0" fill="none" stroke="#0b2218" stroke-width="2.5" opacity=".4"/><polygon points="471.7,411.3 587.1,477.9 587.1,437.6 471.7,371" fill="#fff" opacity=".45"/><polygon points="593.3,341.1 471.7,411.3 471.7,371 593.3,300.8" fill="#fff" opacity=".25"/></g>
-<g><polygon points="262.8,444.8 272.2,450.2 272.2,399.8 262.8,394.4" fill="#0b2218"/><polygon points="353.2,403.4 272.2,450.2 272.2,399.8 353.2,353" fill="#0b2218"/><polygon points="343.9,347.6 353.2,353 272.2,399.8 262.8,394.4" fill="#0b2218"/><polygon points="362.6,502.4 371.9,507.8 371.9,457.4 362.6,452" fill="#0b2218"/><polygon points="453,461 371.9,507.8 371.9,457.4 453,410.6" fill="#0b2218"/><polygon points="443.6,405.2 453,410.6 371.9,457.4 362.6,452" fill="#0b2218"/><polygon points="247.2,392.6 375.1,466.4 375.1,457.4 247.2,383.6" fill="#d5e4d6"/><polygon points="468.6,412.4 375.1,466.4 375.1,457.4 468.6,403.4" fill="#b9cdbd"/><polygon points="340.8,329.6 468.6,403.4 375.1,457.4 247.2,383.6" fill="#fff"/><polygon points="334.5,358.4 415.6,405.2 415.6,340.4 334.5,293.6" fill="#0b2218"/><polygon points="424.9,399.8 415.6,405.2 415.6,340.4 424.9,335" fill="#10382a"/><polygon points="343.9,288.2 424.9,335 415.6,340.4 334.5,293.6" fill="#1d5440"/><polygon points="340.8,354.8 409.4,394.4 409.4,344 340.8,304.4" fill="#c2f970"/><polygon points="350.1,329.6 393.8,354.8 393.8,347.6 350.1,322.4" fill="#0b2218"/><polygon points="350.1,345.8 375.1,360.2 375.1,353 350.1,338.6" fill="#0b2218"/><polygon points="297.1,390.8 359.5,426.8 359.5,423.2 297.1,387.2" fill="#7fbfe8"/><polygon points="381.3,414.2 359.5,426.8 359.5,423.2 381.3,410.6" fill="#7fbfe8"/><polygon points="318.9,374.6 381.3,410.6 359.5,423.2 297.1,387.2" fill="#a9dcff"/></g>
-</svg></div>
-        </div>
-      </section>
-
-      <section id="ask" class="band band-pink">
-        <div class="wrap">
-          <div class="head">
-            <h2>Then just ask.</h2>
-            <p>49 MCP tools cover the work after the first deploy too. Your agent picks them. You talk normally.</p>
-          </div>
-          <ul class="prompts">
-            <li><q>Deploy my repo and give it a Postgres.</q><p>Uses your Dockerfile, or detects Next.js, Vite, Node, Python, Go, Rust, PHP, Ruby, Bun, Deno and static sites.</p><code>deploy_app</code></li>
-            <li><q>Put this branch on its own link.</q><p>A preview with its own database that expires by itself, after 24 hours by default.</p><code>create_preview</code></li>
-            <li><q>That broke it. Go back.</q><p>Returns to the last working build and checks that it starts.</p><code>rollback_app</code></li>
-            <li><q>Clean up old sessions every night at three.</q><p>A scheduled command that runs inside the app's container and keeps its results.</p><code>save_app_task</code></li>
-            <li><q>Set up a password manager for me.</q><p>Vaultwarden, Uptime Kuma, Miniflux, Actual Budget, Trilium and T3 Code are ready to install.</p><code>deploy_app</code></li>
-            <li><q>Why is the server slow?</q><p>Checks health, pressure and recent deployments, then says what to do next.</p><code>diagnose</code></li>
+          <h3>Every action goes in the log</h3>
+          <ul class="log">
+            <li data-when="approved" hidden><code>deploy_app</code><span>analytics-api, approved by you</span><b class="v" data-v="run">Done</b></li>
+            <li data-when="rejected" hidden><code>deploy_app</code><span>analytics-api, rejected by you</span><b class="v" data-v="block">Rejected</b></li>
+            <li><code>rollback_app</code><span>docs, approved by you</span><b class="v" data-v="run">Done</b></li>
+            <li><code>update_app_env</code><span>billing, STRIPE_KEY hidden</span><b class="v" data-v="run">Done</b></li>
+            <li><code>run_host_command</code><span>Server commands are off</span><b class="v" data-v="block">Blocked</b></li>
           </ul>
         </div>
       </section>
 
-      <section id="clients" class="band band-white">
-        <div class="wrap">
-          <div class="head">
-            <h2>Connect your agent with one address.</h2>
-            <p>There's no plugin to install and no SSH key to share. Type your dashboard domain, then paste the result. Swap in the key you get when you create a pass.</p>
-          </div>
-          <div class="bench">
-            <div class="bench-tabs" role="tablist" aria-label="Your AI client">
-              <button type="button" role="tab" id="wb-tab-claude" aria-controls="wb-panel" aria-selected="true" data-client="claude"><img src="icons/claude.svg" alt="" />Claude Code</button>
-              <button type="button" role="tab" id="wb-tab-codex" aria-controls="wb-panel" aria-selected="false" tabindex="-1" data-client="codex"><img src="icons/openai.svg" alt="" />Codex</button>
-              <button type="button" role="tab" id="wb-tab-cursor" aria-controls="wb-panel" aria-selected="false" tabindex="-1" data-client="cursor"><img src="icons/cursor.svg" alt="" />Cursor</button>
-              <button type="button" role="tab" id="wb-tab-antigravity" aria-controls="wb-panel" aria-selected="false" tabindex="-1" data-client="antigravity"><img src="icons/antigravity.svg" alt="" />Antigravity</button>
-              <button type="button" role="tab" id="wb-tab-opencode" aria-controls="wb-panel" aria-selected="false" tabindex="-1" data-client="opencode"><img src="icons/opencode.svg" alt="" />OpenCode</button>
-              <button type="button" role="tab" id="wb-tab-any" aria-controls="wb-panel" aria-selected="false" tabindex="-1" data-client="any"><img src="icons/mcp.svg" alt="" />Any MCP client</button>
-            </div>
-            <div class="bench-body" id="wb-panel" role="tabpanel" aria-labelledby="wb-tab-claude">
-              <div class="bench-domain">
-                <label for="wb-domain-input">Your dashboard domain</label>
-                <input id="wb-domain-input" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="253" placeholder="vps.yourdomain.com" aria-describedby="wb-domain-hint" />
-                <span id="wb-domain-hint">Stays in this browser.</span>
-              </div>
-              <div class="bench-bar"><span id="wb-file">Run in your terminal</span><button type="button" class="btn btn-go" id="wb-copy-btn"><span id="wb-copy-label">Copy</span></button></div>
-              <pre tabindex="0"><code id="wb-code">claude mcp add --transport http vpsagent https://vps.yourdomain.com/mcp \
-  --header "Authorization: Bearer vpsmcp_your_scoped_key"</code></pre>
-            </div>
+      <section id="passes" class="scene left" data-shot="containment" aria-labelledby="h-passes">
+        <div class="panel">
+          <h2 id="h-passes">Choose how far it can roam.</h2>
+          <p>Your agent carries a visitor pass, never your root password. Pick a pass and watch the fence.</p>
+          <fieldset class="lever" id="passes-pick">
+            <legend class="sr-only">Choose a visitor pass</legend>
+            <label><input type="radio" name="scope" value="read" /><span>Read only</span></label>
+            <label><input type="radio" name="scope" value="ask" checked /><span>Ask first</span></label>
+            <label><input type="radio" name="scope" value="free" /><span>Deploy freely</span></label>
+            <label><input type="radio" name="scope" value="trusted" /><span>Trusted</span></label>
+            <label><input type="radio" name="scope" value="admin" /><span>Full admin</span></label>
+          </fieldset>
+          <p class="pass-line"><strong id="pass-line">Looks around freely. Every change waits for you.</strong> <code id="pass-scope">approval-required</code></p>
+          <ul class="log log-wide" id="verdicts">
+            <li data-act="read"><span>Read the logs</span><code>get_app_logs</code><b class="v" data-v="run">Runs</b></li>
+            <li data-act="deploy"><span>Deploy an app</span><code>deploy_app</code><b class="v" data-v="wait">Waits for you</b></li>
+            <li data-act="deploy"><span>Change a secret</span><code>update_app_env</code><b class="v" data-v="wait">Waits for you</b></li>
+            <li data-act="deploy"><span>Roll back a release</span><code>rollback_app</code><b class="v" data-v="wait">Waits for you</b></li>
+            <li data-act="task"><span>Schedule a nightly job</span><code>save_app_task</code><b class="v" data-v="wait">Waits for you</b></li>
+            <li data-act="delete"><span>Delete an app</span><code>delete_app</code><b class="v" data-v="wait">Waits for you</b></li>
+            <li data-act="host"><span>Run a server command</span><code>run_host_command</code><b class="v" data-v="block">Blocked</b></li>
+          </ul>
+          <p class="fine" id="pass-note">The volcano is root. It stays capped on a new install, for every pass.</p>
+        </div>
+      </section>
+
+      <section id="domes" class="scene right" data-shot="domes" aria-labelledby="h-domes">
+        <div class="panel">
+          <h2 id="h-domes">Every app lives under glass.</h2>
+          <p>Whatever your agent builds runs in its own locked container. If one app misbehaves, it can’t reach its neighbours. Tap a part to find it.</p>
+          <div class="facts" id="facts">
+            <button type="button" aria-pressed="false" data-fact="caps"><b>The padlock</b><span>All Linux root capabilities are dropped, privileges can’t be raised, and the Docker socket is never mounted.</span></button>
+            <button type="button" aria-pressed="false" data-fact="network"><b>The moat</b><span>Each app has its own network. It can’t reach another app’s internal network or database.</span></button>
+            <button type="button" aria-pressed="false" data-fact="limits"><b>The meter</b><span>CPU and memory are capped, at 0.5 CPU and 512 MB unless you change it.</span></button>
+            <button type="button" aria-pressed="false" data-fact="database"><b>The tank</b><span>Postgres 16 or Redis 7 sits beside the app with a random password and no public port.</span></button>
+            <button type="button" aria-pressed="false" data-fact="secrets"><b>The safe</b><span>Secrets are encrypted with AES-256-GCM and scrubbed from logs and from every answer to your agent.</span></button>
+            <button type="button" aria-pressed="false" data-fact="https"><b>The mailbox</b><span>Point a domain at the app and Caddy gets and renews the HTTPS certificate.</span></button>
           </div>
         </div>
       </section>
 
-      <section id="install" class="band band-lime">
-        <div class="wrap">
-          <div class="head">
-            <h2>Start with one command.</h2>
-            <p>Use a fresh Ubuntu 22.04 or 24.04 LTS server with 1 vCPU and 1 GB of memory or more. The installer sets up Docker, the firewall, HTTPS and the dashboard.</p>
+      <section id="servers" class="scene left narrow" data-shot="archipelago" aria-labelledby="h-servers">
+        <div class="panel">
+          <h2 id="h-servers">One island. Then an archipelago.</h2>
+          <p>Outgrown your $5 server? Add another. They all share one dashboard, one approvals list and one address for your agent.</p>
+          <div class="tabs" role="tablist" aria-label="What you can do with several servers">
+            <button type="button" role="tab" id="st-add" aria-controls="fleet" aria-selected="true" data-scene="add">Add a server</button>
+            <button type="button" role="tab" id="st-room" aria-controls="fleet" aria-selected="false" data-scene="room">Find room</button>
+            <button type="button" role="tab" id="st-name" aria-controls="fleet" aria-selected="false" data-scene="name">Just name it</button>
+            <button type="button" role="tab" id="st-down" aria-controls="fleet" aria-selected="false" data-scene="down">When one goes down</button>
           </div>
-          <div class="term">
-            <div class="term-tabs" role="tablist" aria-label="How you'll reach your server">
-              <button type="button" role="tab" id="install-tab-tunnel" aria-controls="install-panel" aria-selected="true" data-mode="tunnel">No domain yet</button>
-              <button type="button" role="tab" id="install-tab-domain" aria-controls="install-panel" aria-selected="false" tabindex="-1" data-mode="domain">With a domain</button>
-              <button type="button" role="tab" id="install-tab-tailscale" aria-controls="install-panel" aria-selected="false" tabindex="-1" data-mode="tailscale">With Tailscale</button>
-            </div>
-            <div class="term-body" id="install-panel" role="tabpanel" aria-labelledby="install-tab-tunnel">
-              <pre tabindex="0"><code id="term-cmd">curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash</code></pre>
-              <button type="button" class="btn btn-go btn-lg" id="term-copy-btn"><span id="term-copy-label">Copy command</span></button>
-            </div>
+          <div id="fleet" role="tabpanel" aria-labelledby="st-add">
+            <h3 id="fleet-title"></h3>
+            <p id="fleet-text"></p>
+            <button type="button" class="btn btn-hot" id="fleet-join">Codes match</button>
+          </div>
+          <p class="fine">Added servers connect outward to your main server with signed messages, so they need no management port and no domain. Sample servers shown. Turn on two-step login on the main one first.</p>
+        </div>
+      </section>
+
+      <section id="orders" class="scene right" data-shot="orders" aria-labelledby="h-orders">
+        <div class="panel">
+          <h2 id="h-orders">Shout an order.</h2>
+          <p>Talk normally. Your agent picks from 49 MCP tools and does the heavy lifting.</p>
+          <div class="orders" id="order-list">
+            <button type="button" aria-expanded="false" data-order="deploy"><q>Deploy my repo and give it a Postgres.</q><span>Uses your Dockerfile, or detects Next.js, Vite, Node, Python, Go, Rust, PHP, Ruby, Bun, Deno and static sites.</span><code>deploy_app</code></button>
+            <button type="button" aria-expanded="false" data-order="preview"><q>Put this branch on its own link.</q><span>A preview with its own database. It expires by itself, after 24 hours by default.</span><code>create_preview</code></button>
+            <button type="button" aria-expanded="false" data-order="rollback"><q>That broke it. Go back.</q><span>Returns to the last working build and checks that it starts.</span><code>rollback_app</code></button>
+            <button type="button" aria-expanded="false" data-order="task"><q>Clean up old sessions every night at three.</q><span>A scheduled command that runs inside the app’s container and keeps its results.</span><code>save_app_task</code></button>
+            <button type="button" aria-expanded="false" data-order="vault"><q>Set up a password manager for me.</q><span>Vaultwarden, Uptime Kuma, Miniflux, Actual Budget, Trilium and T3 Code are ready to install.</span><code>deploy_app</code></button>
+            <button type="button" aria-expanded="false" data-order="diagnose"><q>Why is the server slow?</q><span>Checks health, pressure and recent deployments, then says what to do next.</span><code>diagnose</code></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="connect" class="scene left" data-shot="monsters" aria-labelledby="h-connect">
+        <div class="panel">
+          <h2 id="h-connect">Pick your monster.</h2>
+          <p>Bring the agent you already use. There’s no plugin to install and no SSH key to share, just one address and the key you get when you create a pass.</p>
+          <fieldset class="cast" id="cast">
+            <legend class="sr-only">Your AI client</legend>
+            <label class="pick" data-look="claude"><input type="radio" name="client" value="claude" checked /><span><img src="icons/claude.svg" alt="" width="22" height="22" />Claude Code</span></label>
+            <label class="pick" data-look="codex"><input type="radio" name="client" value="codex" /><span><img src="icons/openai.svg" alt="" width="22" height="22" />Codex</span></label>
+            <label class="pick" data-look="cursor"><input type="radio" name="client" value="cursor" /><span><img src="icons/cursor.svg" alt="" width="22" height="22" />Cursor</span></label>
+            <label class="pick" data-look="antigravity"><input type="radio" name="client" value="antigravity" /><span><img src="icons/antigravity.svg" alt="" width="22" height="22" />Antigravity</span></label>
+            <label class="pick" data-look="opencode"><input type="radio" name="client" value="opencode" /><span><img src="icons/opencode.svg" alt="" width="22" height="22" />OpenCode</span></label>
+            <label class="pick" data-look="any"><input type="radio" name="client" value="any" /><span><img src="icons/mcp.svg" alt="" width="22" height="22" />Any MCP client</span></label>
+          </fieldset>
+          <div class="field">
+            <label for="domain">Your dashboard domain</label>
+            <input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="253" placeholder="vps.yourdomain.com" aria-describedby="domain-hint" />
+            <span id="domain-hint">Stays in this browser.</span>
+          </div>
+          <div class="code">
+            <div class="code-top"><span id="snip-file">Run in your terminal</span><button type="button" class="btn btn-hot btn-sm" id="snip-copy"><span>Copy</span></button></div>
+            <pre tabindex="0"><code id="snip">claude mcp add --transport http vpsagent https://vps.yourdomain.com/mcp \
+  --header "Authorization: Bearer vpsmcp_your_scoped_key"</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="scene right" data-shot="install" aria-labelledby="h-install">
+        <div class="panel">
+          <h2 id="h-install">Claim an island with one command.</h2>
+          <p>Start with a fresh Ubuntu 22.04 or 24.04 LTS server with at least 1 vCPU and 1 GB of memory. The installer sets up Docker, the firewall, HTTPS and the dashboard.</p>
+          <div class="tabs" role="tablist" aria-label="How you’ll reach your server">
+            <button type="button" role="tab" id="in-tunnel" aria-controls="install-box" aria-selected="true" data-mode="tunnel">No domain yet</button>
+            <button type="button" role="tab" id="in-domain" aria-controls="install-box" aria-selected="false" data-mode="domain">With a domain</button>
+            <button type="button" role="tab" id="in-tailscale" aria-controls="install-box" aria-selected="false" data-mode="tailscale">With Tailscale</button>
+          </div>
+          <div class="code" id="install-box" role="tabpanel" aria-labelledby="in-tunnel">
+            <pre class="wrap" tabindex="0"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/VPSAgent/vpsagent/main/bootstrap/install.sh | sudo bash</code></pre>
+            <button type="button" class="btn btn-hot btn-full" id="cmd-copy"><span>Copy command</span></button>
           </div>
           <ol class="steps">
             <li><h3>Run it on the server</h3><p id="install-note">It ends by printing an SSH tunnel command and a private setup link.</p></li>
@@ -443,33 +274,28 @@
         </div>
       </section>
 
-      <section id="star" class="closing">
-        <div class="wrap closing-copy">
-          <h2>Your agent is ready to move in.</h2>
-          <p>Install VPSAgent on one server, hand out your first pass, and add more servers whenever you need the room.</p>
-          <div class="hero-actions">
-            <a href="#install" class="btn btn-go btn-lg">Install on Ubuntu</a>
-            <a href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-github" /></svg>Read the source</a>
+      <section id="end" class="end" data-shot="end" aria-labelledby="h-end">
+        <h2 id="h-end" class="sr-only">The end?</h2>
+        <svg class="letter letter-end" viewBox="-40 -30 1080 440" aria-hidden="true">
+            <defs><path id="t-end" d="M134 150Q108 148 84 147L82 199L80 250L78 302L77 353L35 364L37 310L39 256L41 201L43 147Q19 148 -7 150L-3 57L44 62L90 67L137 72L134 150ZM284 82Q281 137 280 199Q278 261 278 315L239 321L240 276L241 231L180 235L179 283L177 331L138 339Q142 268 144 206Q146 144 147 73L185 76L184 124L182 172L243 170L244 125L245 80L284 82ZM329 253Q392 249 421 245Q419 257 419 270Q419 283 418 303L353 307L288 314Q291 252 292 198Q294 145 294 83L357 86L420 87L420 141L331 141L331 170Q339 171 354 170Q380 170 408 168L408 219Q380 218 353 219Q338 220 330 221L329 253ZM500 247Q564 247 592 245Q591 258 591 271Q591 284 591 303L526 301L461 301Q463 244 463 195Q463 145 462 88L525 88L589 87L589 141L500 141L500 169Q508 170 524 170Q550 170 578 168L578 219Q550 217 524 216Q508 216 500 217L500 247ZM737 81Q737 137 739 200Q741 263 743 318L683 311L672 267L662 224L651 182L640 141L642 182L643 224L645 265L646 307L603 304Q604 246 603 195Q602 145 600 87L660 85L671 128L682 172L693 216L704 261L702 217L701 172L699 128L697 84L737 81ZM885 206Q886 248 879 278Q872 307 856 321Q839 334 815 330Q800 327 785 324Q769 322 754 319Q753 254 752 198Q750 142 747 80Q767 76 799 73Q830 71 848 86Q867 101 875 131Q883 161 885 206ZM818 261Q833 263 838 247Q842 231 841 203Q840 176 834 159Q829 142 814 142Q798 142 790 144L792 201L793 258L818 261ZM1006 139Q1008 166 1004 185Q1000 203 993 214L984 226Q978 236 975 239Q972 245 971 252Q969 259 970 268L932 263Q931 232 936 212Q941 192 954 177Q960 170 963 162Q965 153 965 142Q965 130 960 121Q955 113 948 113Q939 114 934 125Q929 137 930 157Q930 165 932 175Q918 166 892 165Q892 162 891 156Q890 124 897 98Q903 72 916 55Q928 39 945 36Q961 34 974 46Q988 58 996 82Q1005 106 1006 139ZM974 375L935 364L933 293L971 300L974 375Z" /></defs>
+            <g class="l-back"><use href="#t-end" x="-22.4" y="33.6"/><use href="#t-end" x="-20.8" y="31.2"/><use href="#t-end" x="-19.2" y="28.8"/><use href="#t-end" x="-17.6" y="26.4"/><use href="#t-end" x="-16" y="24"/><use href="#t-end" x="-14.4" y="21.6"/><use href="#t-end" x="-12.8" y="19.2"/><use href="#t-end" x="-11.2" y="16.8"/><use href="#t-end" x="-9.6" y="14.4"/><use href="#t-end" x="-8" y="12"/><use href="#t-end" x="-6.4" y="9.6"/><use href="#t-end" x="-4.8" y="7.2"/><use href="#t-end" x="-3.2" y="4.8"/><use href="#t-end" x="-1.6" y="2.4"/></g><use class="l-line" href="#t-end" /><use class="l-face" href="#t-end" /><use class="l-dots" href="#t-end" />
+          </svg>
+        <div class="end-copy">
+          <p class="credits"><span>an open source production</span> VPSAgent <span>starring</span> your AI agent <span>and introducing</span> your $5 server <span>with</span> 49 MCP tools <span>containers by</span> Docker <span>certificates by</span> Caddy <span>released under</span> AGPL-3.0</p>
+          <div class="row">
+            <a href="#install" class="btn btn-hot">Install on Ubuntu</a>
+            <a href="https://github.com/VPSAgent/vpsagent" target="_blank" rel="noopener noreferrer" class="btn btn-paper">Read the source</a>
           </div>
+          <footer>
+            <nav aria-label="Footer">
+              <a href="https://github.com/VPSAgent/vpsagent/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+              <a href="https://github.com/VPSAgent/vpsagent/blob/main/docs/02-architecture-and-security.md" target="_blank" rel="noopener noreferrer">Security model</a>
+              <a href="https://github.com/VPSAgent/vpsagent/issues" target="_blank" rel="noopener noreferrer">Report a problem</a>
+              <a href="https://github.com/VPSAgent/vpsagent/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0 licence</a>
+            </nav>
+          </footer>
         </div>
-        <svg class="street" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Three server buildings on one street at night, connected to each other">
-<circle cx="1210" cy="86" r="44" fill="#fff7c2"/><circle cx="1228" cy="74" r="40" fill="#0b2218"/><circle cx="984" cy="93" r="2.5" fill="#fff" opacity=".7"/><circle cx="1162" cy="24" r="1.8" fill="#fff" opacity=".7"/><circle cx="1329" cy="137" r="2" fill="#fff" opacity=".7"/><circle cx="831" cy="182" r="2.5" fill="#fff" opacity=".7"/><circle cx="536" cy="67" r="2.3" fill="#fff" opacity=".7"/><circle cx="478" cy="30" r="1.5" fill="#fff" opacity=".7"/><circle cx="616" cy="58" r="2.5" fill="#fff" opacity=".7"/><circle cx="802" cy="145" r="2.4" fill="#fff" opacity=".7"/><circle cx="84" cy="54" r="1.9" fill="#fff" opacity=".7"/><circle cx="732" cy="84" r="1.3" fill="#fff" opacity=".7"/><circle cx="1308" cy="10" r="1.6" fill="#fff" opacity=".7"/><circle cx="495" cy="132" r="2.5" fill="#fff" opacity=".7"/><circle cx="741" cy="33" r="1.6" fill="#fff" opacity=".7"/><circle cx="408" cy="72" r="1.7" fill="#fff" opacity=".7"/><circle cx="478" cy="106" r="2" fill="#fff" opacity=".7"/><circle cx="335" cy="181" r="1.7" fill="#fff" opacity=".7"/><circle cx="1242" cy="127" r="2" fill="#fff" opacity=".7"/><circle cx="743" cy="100" r="2.1" fill="#fff" opacity=".7"/><circle cx="1352" cy="79" r="2.1" fill="#fff" opacity=".7"/><circle cx="361" cy="117" r="1.6" fill="#fff" opacity=".7"/><circle cx="476" cy="78" r="2.3" fill="#fff" opacity=".7"/><circle cx="1263" cy="22" r="2.3" fill="#fff" opacity=".7"/><circle cx="111" cy="81" r="1.2" fill="#fff" opacity=".7"/><circle cx="112" cy="199" r="1.4" fill="#fff" opacity=".7"/><circle cx="910" cy="28" r="1.7" fill="#fff" opacity=".7"/><circle cx="853" cy="27" r="2.5" fill="#fff" opacity=".7"/>
-<rect x="-40" y="330" width="84" height="260" fill="#0f3024"/><rect x="50" y="192" width="84" height="260" fill="#0f3024"/><rect x="140" y="287" width="84" height="260" fill="#0f3024"/><rect x="230" y="299" width="84" height="260" fill="#0f3024"/><rect x="320" y="221" width="84" height="260" fill="#0f3024"/><rect x="410" y="251" width="84" height="260" fill="#0f3024"/><rect x="500" y="281" width="84" height="260" fill="#0f3024"/><rect x="590" y="218" width="84" height="260" fill="#0f3024"/><rect x="680" y="217" width="84" height="260" fill="#0f3024"/><rect x="770" y="249" width="84" height="260" fill="#0f3024"/><rect x="860" y="228" width="84" height="260" fill="#0f3024"/><rect x="950" y="235" width="84" height="260" fill="#0f3024"/><rect x="1040" y="208" width="84" height="260" fill="#0f3024"/><rect x="1130" y="294" width="84" height="260" fill="#0f3024"/><rect x="1220" y="274" width="84" height="260" fill="#0f3024"/><rect x="1310" y="224" width="84" height="260" fill="#0f3024"/><rect x="1400" y="226" width="84" height="260" fill="#0f3024"/><rect x="1490" y="322" width="84" height="260" fill="#0f3024"/><rect x="0" y="420" width="1440" height="50" fill="#061710"/>
-<path d="M330 440H1130" fill="none" stroke="#ffa8d0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12" class="wire"/>
-<rect x="210" y="170" width="240" height="250" fill="#1d5440"/><rect x="436" y="170" width="14" height="250" fill="#0b2218" opacity=".3"/><rect x="202" y="162" width="256" height="12" rx="2" fill="#2b6e55"/><rect x="232" y="196" width="33.5" height="30.7" rx="3" fill="#a9dcff"/><rect x="279.5" y="196" width="33.5" height="30.7" rx="3" fill="#a9dcff"/><rect x="327" y="196" width="33.5" height="30.7" rx="3" fill="#fff7c2"/><rect x="374.5" y="196" width="33.5" height="30.7" rx="3" fill="#0b2218"/><rect x="232" y="242.7" width="33.5" height="30.7" rx="3" fill="#0b2218"/><rect x="279.5" y="242.7" width="33.5" height="30.7" rx="3" fill="#0b2218"/><rect x="327" y="242.7" width="33.5" height="30.7" rx="3" fill="#0b2218"/><rect x="374.5" y="242.7" width="33.5" height="30.7" rx="3" fill="#c2f970"/><rect x="232" y="289.3" width="33.5" height="30.7" rx="3" fill="#fff7c2"/><rect x="279.5" y="289.3" width="33.5" height="30.7" rx="3" fill="#c2f970"/><rect x="327" y="289.3" width="33.5" height="30.7" rx="3" fill="#c2f970"/><rect x="374.5" y="289.3" width="33.5" height="30.7" rx="3" fill="#a9dcff"/><rect x="268" y="340" width="124" height="30" rx="4" fill="#0b2218"/><text x="330" y="361" fill="#c2f970" text-anchor="middle" class="lbl">london</text><rect x="310" y="378" width="40" height="42" rx="3" fill="#ff5b3a"/><rect x="570" y="90" width="300" height="330" fill="#10382a"/><rect x="856" y="90" width="14" height="330" fill="#0b2218" opacity=".3"/><rect x="562" y="82" width="316" height="12" rx="2" fill="#2b6e55"/><rect x="592" y="116" width="36" height="39" rx="3" fill="#0b2218"/><rect x="642" y="116" width="36" height="39" rx="3" fill="#c2f970"/><rect x="692" y="116" width="36" height="39" rx="3" fill="#ffa8d0"/><rect x="742" y="116" width="36" height="39" rx="3" fill="#c2f970"/><rect x="792" y="116" width="36" height="39" rx="3" fill="#c2f970"/><rect x="592" y="171" width="36" height="39" rx="3" fill="#ffa8d0"/><rect x="642" y="171" width="36" height="39" rx="3" fill="#fff7c2"/><rect x="692" y="171" width="36" height="39" rx="3" fill="#0b2218"/><rect x="742" y="171" width="36" height="39" rx="3" fill="#0b2218"/><rect x="792" y="171" width="36" height="39" rx="3" fill="#c2f970"/><rect x="592" y="226" width="36" height="39" rx="3" fill="#ffa8d0"/><rect x="642" y="226" width="36" height="39" rx="3" fill="#fff7c2"/><rect x="692" y="226" width="36" height="39" rx="3" fill="#0b2218"/><rect x="742" y="226" width="36" height="39" rx="3" fill="#0b2218"/><rect x="792" y="226" width="36" height="39" rx="3" fill="#c2f970"/><rect x="592" y="281" width="36" height="39" rx="3" fill="#a9dcff"/><rect x="642" y="281" width="36" height="39" rx="3" fill="#0b2218"/><rect x="692" y="281" width="36" height="39" rx="3" fill="#a9dcff"/><rect x="742" y="281" width="36" height="39" rx="3" fill="#a9dcff"/><rect x="792" y="281" width="36" height="39" rx="3" fill="#fff7c2"/><rect x="658" y="340" width="124" height="30" rx="4" fill="#0b2218"/><text x="720" y="361" fill="#c2f970" text-anchor="middle" class="lbl">main</text><rect x="700" y="378" width="40" height="42" rx="3" fill="#ff5b3a"/><rect x="1000" y="220" width="230" height="200" fill="#1d5440"/><rect x="1216" y="220" width="14" height="200" fill="#0b2218" opacity=".3"/><rect x="992" y="212" width="246" height="12" rx="2" fill="#2b6e55"/><rect x="1022" y="246" width="31" height="29" rx="3" fill="#0b2218"/><rect x="1067" y="246" width="31" height="29" rx="3" fill="#a9dcff"/><rect x="1112" y="246" width="31" height="29" rx="3" fill="#c2f970"/><rect x="1157" y="246" width="31" height="29" rx="3" fill="#a9dcff"/><rect x="1022" y="291" width="31" height="29" rx="3" fill="#fff7c2"/><rect x="1067" y="291" width="31" height="29" rx="3" fill="#ffa8d0"/><rect x="1112" y="291" width="31" height="29" rx="3" fill="#ffa8d0"/><rect x="1157" y="291" width="31" height="29" rx="3" fill="#c2f970"/><rect x="1053" y="340" width="124" height="30" rx="4" fill="#0b2218"/><text x="1115" y="361" fill="#c2f970" text-anchor="middle" class="lbl">frankfurt</text><rect x="1095" y="378" width="40" height="42" rx="3" fill="#ff5b3a"/></svg>
       </section>
     </main>
-
-    <footer class="footer">
-      <div class="wrap footer-inner">
-        <a href="#top" class="brand brand-sm"><svg class="mark" aria-hidden="true"><use href="#i-mark" /></svg>VPSAgent</a>
-        <nav aria-label="Footer">
-          <a href="https://github.com/VPSAgent/vpsagent/tree/main/docs" target="_blank" rel="noopener noreferrer">Docs</a>
-          <a href="https://github.com/VPSAgent/vpsagent/blob/main/docs/02-architecture-and-security.md" target="_blank" rel="noopener noreferrer">Security model</a>
-          <a href="https://github.com/VPSAgent/vpsagent/issues" target="_blank" rel="noopener noreferrer">Report a problem</a>
-          <a href="https://github.com/VPSAgent/vpsagent/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0 licence</a>
-        </nav>
-      </div>
-    </footer>
   </body>
 </html>

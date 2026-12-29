@@ -20,12 +20,15 @@
 	# Fonts are versioned by filename and never change in place.
 	header /fonts/* Cache-Control "public, max-age=31536000, immutable"
 	# Images keep stable names, so cache them for a week rather than forever.
-	@images path /icons/* /share.jpg /favicon.svg
+	@images path /icons/* /share.jpg /still.webp /favicon.svg
 	header @images Cache-Control "public, max-age=604800"
 	header / Cache-Control "public, max-age=300"
 	header /*.html Cache-Control "public, max-age=300"
 	header /*.css Cache-Control "public, max-age=3600"
 	header /*.js Cache-Control "public, max-age=3600"
+	# The world's modules and the monster change together, so they expire together.
+	header /world/* Cache-Control "public, max-age=3600"
+	header /vendor/* Cache-Control "public, max-age=604800"
 	header /*.txt Cache-Control "public, max-age=3600"
 	header /*.xml Cache-Control "public, max-age=3600"
 

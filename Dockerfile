@@ -1,9 +1,11 @@
 FROM caddy:2-alpine
 
 COPY Caddyfile.container /etc/caddy/Caddyfile
-COPY index.html 404.html styles.css main.js favicon.svg share.jpg robots.txt sitemap.xml /srv/
+COPY index.html 404.html styles.css main.js favicon.svg share.jpg still.webp robots.txt sitemap.xml /srv/
 COPY icons/ /srv/icons/
 COPY fonts/ /srv/fonts/
+COPY vendor/ /srv/vendor/
+COPY world/ /srv/world/
 
 EXPOSE 8080
 
