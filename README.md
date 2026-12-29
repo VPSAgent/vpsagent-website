@@ -36,6 +36,7 @@ There is no build step. Everything is plain HTML, CSS and ES modules, and every 
 
 - The `PASSES` table in `main.js` mirrors the scope table in the main repo's `docs/02-architecture-and-security.md`. Update it, and the tool count on the page, when the product changes.
 - The Content-Security-Policy blocks inline scripts, so keep new behaviour in `.js` files.
+- X and other sites cache the social card by address. When `share.jpg` changes, change the `?v=` on its URL in `index.html` too.
 - New top-level files must be added to the `COPY` lines in `Dockerfile`.
 - Canonical, Open Graph and sitemap URLs point at `https://vpsagent.sgdev.es/`. Update `index.html`, `robots.txt` and `sitemap.xml` if the site moves.
 - `prefers-reduced-motion` turns off camera shake, scroll easing and most idle movement.
